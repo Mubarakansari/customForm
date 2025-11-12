@@ -1,0 +1,573 @@
+<!-- dynamic-form.component.html -->
+<div class="container-fluid">
+    <!-- Toggle Button for Mobile -->
+    <button class="toggle-sidebar d-md-none" (click)="toggleSidebar()">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" [class.collapsed]="sidebarCollapsed" id="sidebar">
+        <div class="sidebar-header">
+            <h4>Field Configuration</h4>
+            <p>Customize your form fields</p>
+        </div>
+
+        <div class="customization-tabs">
+            <ul class="nav nav-tabs" id="configTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" [class.active]="activeTab === 'visibility'"
+                        (click)="setActiveTab('visibility')" type="button">
+                        Visibility
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" [class.active]="activeTab === 'mandatory'"
+                        (click)="setActiveTab('mandatory')" type="button">
+                        Mandatory
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="configTabContent">
+                <!-- Visibility Tab -->
+                <div class="tab-pane" [class.show]="activeTab === 'visibility'"
+                    [class.active]="activeTab === 'visibility'">
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-person-fill"></i> Customer Information
+                        </div>
+
+                        @for (field of formFields | slice:0:7; track field.id) {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" [id]="'toggle' + field.id"
+                                [checked]="field.visible"
+                                (change)="toggleFieldVisibility(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'toggle' + field.id">{{field.name}}</label>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-telephone-fill"></i> Contact Information
+                        </div>
+                        @for (field of formFields| slice:7:10; track field.id) {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" [id]="'toggle' + field.id"
+                                [checked]="field.visible"
+                                (change)="toggleFieldVisibility(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'toggle' + field.id">{{field.name}}</label>
+                        </div>
+                        }
+
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-building"></i> Business Information
+                        </div>
+                        @for (field of formFields | slice:10:14; track field.id) {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" [id]="'toggle' + field.id"
+                                [checked]="field.visible"
+                                (change)="toggleFieldVisibility(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'toggle' + field.id">{{field.name}}</label>
+                        </div>
+                        }
+
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-geo-alt-fill"></i> Location Information
+                        </div>
+                        @for (field of formFields | slice:14:1; track field.id) {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" [id]="'toggle' + field.id"
+                                [checked]="field.visible"
+                                (change)="toggleFieldVisibility(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'toggle' + field.id">{{field.name}}</label>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-file-earmark-text-fill"></i> Legal & Tax Information
+                        </div>
+                        @for (field of formFields | slice:19:23; track field.id) {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" [id]="'toggle' + field.id"
+                                [checked]="field.visible"
+                                (change)="toggleFieldVisibility(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'toggle' + field.id">{{field.name}}</label>
+                        </div>
+                        }
+
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-card-text"></i> Additional Information
+                        </div>
+                        <div class="form-check" *ngFor="let field of formFields | slice:23:27">
+                            <input class="form-check-input" type="checkbox" [id]="'toggle' + field.id"
+                                [checked]="field.visible"
+                                (change)="toggleFieldVisibility(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'toggle' + field.id">{{field.name}}</label>
+                        </div>
+
+                        <!-- Dynamic fields visibility toggles -->
+                        <div class="form-check dynamic-toggle" *ngFor="let field of dynamicFields">
+                            <input class="form-check-input" type="checkbox" [id]="'toggle' + field.id"
+                                [checked]="field.visible"
+                                (change)="toggleFieldVisibility(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'toggle' + field.id">{{field.name}}</label>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button class="btn btn-primary w-100" (click)="showAllFields()">
+                            <i class="bi bi-eye-fill me-2"></i>Show All Fields
+                        </button>
+                        <button class="btn btn-secondary w-100 mt-2" (click)="hideAllFields()">
+                            <i class="bi bi-eye-slash-fill me-2"></i>Hide All Fields
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mandatory Tab -->
+                <div class="tab-pane" [class.show]="activeTab === 'mandatory'"
+                    [class.active]="activeTab === 'mandatory'">
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-person-fill"></i> Customer Information
+                        </div>
+                        <div class="form-check" *ngFor="let field of formFields | slice:0:7">
+                            <input class="form-check-input" type="checkbox" [id]="'mandatory' + field.id"
+                                [checked]="field.mandatory"
+                                (change)="toggleFieldMandatory(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'mandatory' + field.id">{{field.name}}</label>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-telephone-fill"></i> Contact Information
+                        </div>
+                        <div class="form-check" *ngFor="let field of formFields | slice:7:10">
+                            <input class="form-check-input" type="checkbox" [id]="'mandatory' + field.id"
+                                [checked]="field.mandatory"
+                                (change)="toggleFieldMandatory(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'mandatory' + field.id">{{field.name}}</label>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-building"></i> Business Information
+                        </div>
+                        <div class="form-check" *ngFor="let field of formFields | slice:10:14">
+                            <input class="form-check-input" type="checkbox" [id]="'mandatory' + field.id"
+                                [checked]="field.mandatory"
+                                (change)="toggleFieldMandatory(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'mandatory' + field.id">{{field.name}}</label>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-geo-alt-fill"></i> Location Information
+                        </div>
+                        <div class="form-check" *ngFor="let field of formFields | slice:14:19">
+                            <input class="form-check-input" type="checkbox" [id]="'mandatory' + field.id"
+                                [checked]="field.mandatory"
+                                (change)="toggleFieldMandatory(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'mandatory' + field.id">{{field.name}}</label>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-file-earmark-text-fill"></i> Legal & Tax Information
+                        </div>
+                        <div class="form-check" *ngFor="let field of formFields | slice:19:23">
+                            <input class="form-check-input" type="checkbox" [id]="'mandatory' + field.id"
+                                [checked]="field.mandatory"
+                                (change)="toggleFieldMandatory(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'mandatory' + field.id">{{field.name}}</label>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-card-text"></i> Additional Information
+                        </div>
+                        <div class="form-check" *ngFor="let field of formFields | slice:23:27">
+                            <input class="form-check-input" type="checkbox" [id]="'mandatory' + field.id"
+                                [checked]="field.mandatory"
+                                (change)="toggleFieldMandatory(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'mandatory' + field.id">{{field.name}}</label>
+                        </div>
+
+                        <!-- Dynamic fields mandatory toggles -->
+                        <div class="form-check dynamic-mandatory" *ngFor="let field of dynamicFields">
+                            <input class="form-check-input" type="checkbox" [id]="'mandatory' + field.id"
+                                [checked]="field.mandatory"
+                                (change)="toggleFieldMandatory(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'mandatory' + field.id">{{field.name}}</label>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button class="btn btn-primary w-100" (click)="setAllMandatory()">
+                            <i class="bi bi-check-square-fill me-2"></i>Set All Mandatory
+                        </button>
+                        <button class="btn btn-secondary w-100 mt-2" (click)="clearAllMandatory()">
+                            <i class="bi bi-square me-2"></i>Clear All Mandatory
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button class="btn btn-success w-100" (click)="openAddFieldModal()">
+                <i class="bi bi-plus-circle-fill me-2"></i>Add New Field
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" [class.expanded]="sidebarCollapsed" id="mainContent">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Customer Information Form</h2>
+                <p>Fill in the customer details below. Fields can be customized from the sidebar.</p>
+            </div>
+
+            <form (ngSubmit)="onSubmit()">
+                <!-- Customer Information Section -->
+                <div class="form-section" id="customerInfoSection" *ngIf="hasVisibleFields('customerInfoSection')">
+                    <div class="section-title">
+                        <i class="bi bi-person-fill"></i> Customer Information
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3" *ngFor="let field of getFieldsBySection('customerInfoSection')">
+                            <div [ngSwitch]="field.type">
+                                <!-- Text, Number, Email, Tel, URL, Date -->
+                                <div *ngSwitchCase="'text'" [class.dynamic-field]="field.id.startsWith('dynamic_')">
+                                    <label [for]="field.id" class="form-label"
+                                        [class.mandatory-label]="field.mandatory">
+                                        {{field.name}}
+                                    </label>
+                                    <input type="text" class="form-control" [id]="field.id"
+                                        [placeholder]="'Enter ' + field.name.toLowerCase()"
+                                        [(ngModel)]="formData[field.id]" [name]="field.id">
+                                    <i *ngIf="field.id.startsWith('dynamic_')" class="bi bi-x-circle remove-field"
+                                        (click)="removeDynamicField(field.id)"></i>
+                                </div>
+
+                                <!-- Select -->
+                                <div *ngSwitchCase="'select'" [class.dynamic-field]="field.id.startsWith('dynamic_')">
+                                    <label [for]="field.id" class="form-label"
+                                        [class.mandatory-label]="field.mandatory">
+                                        {{field.name}}
+                                    </label>
+                                    <select class="form-select" [id]="field.id" [(ngModel)]="formData[field.id]"
+                                        [name]="field.id">
+                                        <option value="">Select {{field.name.toLowerCase()}}</option>
+                                        <option *ngFor="let option of (selectOptions[field.id] || field.options)"
+                                            [value]="option">
+                                            {{option}}
+                                        </option>
+                                    </select>
+                                    <i *ngIf="field.id.startsWith('dynamic_')" class="bi bi-x-circle remove-field"
+                                        (click)="removeDynamicField(field.id)"></i>
+                                </div>
+
+                                <!-- Add other field types as needed -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information Section -->
+                <div class="form-section" id="contactInfoSection" *ngIf="hasVisibleFields('contactInfoSection')">
+                    <div class="section-title">
+                        <i class="bi bi-telephone-fill"></i> Contact Information
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3" *ngFor="let field of getFieldsBySection('contactInfoSection')">
+                            <div [ngSwitch]="field.type">
+                                <!-- Text input types -->
+                                <div *ngSwitchCase="'text'" [class.dynamic-field]="field.id.startsWith('dynamic_')">
+                                    <label [for]="field.id" class="form-label"
+                                        [class.mandatory-label]="field.mandatory">
+                                        {{field.name}}
+                                    </label>
+                                    <input type="text" class="form-control" [id]="field.id"
+                                        [placeholder]="'Enter ' + field.name.toLowerCase()"
+                                        [(ngModel)]="formData[field.id]" [name]="field.id">
+                                    <i *ngIf="field.id.startsWith('dynamic_')" class="bi bi-x-circle remove-field"
+                                        (click)="removeDynamicField(field.id)"></i>
+                                </div>
+
+                                <!-- Contact Number -->
+                                <div *ngSwitchCase="'tel'" [class.dynamic-field]="field.id.startsWith('dynamic_')">
+                                    <label [for]="field.id" class="form-label"
+                                        [class.mandatory-label]="field.mandatory">
+                                        {{field.name}}
+                                    </label>
+                                    <input type="tel" class="form-control" [id]="field.id"
+                                        [placeholder]="'Enter ' + field.name.toLowerCase()"
+                                        [(ngModel)]="formData[field.id]" [name]="field.id">
+                                    <i *ngIf="field.id.startsWith('dynamic_')" class="bi bi-x-circle remove-field"
+                                        (click)="removeDynamicField(field.id)"></i>
+                                </div>
+
+                                <!-- Url -->
+                                <div *ngSwitchCase="'url'" [class.dynamic-field]="field.id.startsWith('dynamic_')">
+                                    <label [for]="field.id" class="form-label"
+                                        [class.mandatory-label]="field.mandatory">
+                                        {{field.name}}
+                                    </label>
+                                    <input type="tel" class="form-control" [id]="field.id"
+                                        [placeholder]="'Enter ' + field.name.toLowerCase()"
+                                        [(ngModel)]="formData[field.id]" [name]="field.id">
+                                    <i *ngIf="field.id.startsWith('dynamic_')" class="bi bi-x-circle remove-field"
+                                        (click)="removeDynamicField(field.id)"></i>
+                                </div>
+
+                                <!-- Email -->
+                                <div *ngSwitchCase="'email'" [class.dynamic-field]="field.id.startsWith('dynamic_')">
+                                    <label [for]="field.id" class="form-label"
+                                        [class.mandatory-label]="field.mandatory">
+                                        {{field.name}}
+                                    </label>
+                                    <input type="email" class="form-control" [id]="field.id"
+                                        [placeholder]="'Enter ' + field.name.toLowerCase()"
+                                        [(ngModel)]="formData[field.id]" [name]="field.id">
+                                    <i *ngIf="field.id.startsWith('dynamic_')" class="bi bi-x-circle remove-field"
+                                        (click)="removeDynamicField(field.id)"></i>
+                                </div>
+
+                                <!-- Add other field types as needed -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add other sections similarly -->
+                <!-- Business Information Section -->
+                <div class="form-section" id="businessInfoSection" *ngIf="hasVisibleFields('businessInfoSection')">
+                    <div class="section-title">
+                        <i class="bi bi-building"></i> Business Information
+                    </div>
+                    <div class="row">
+                        @for (field of getFieldsBySection('businessInfoSection'); track field.id) {
+                        <div class="col-md-6 mb-3">
+                            <!-- Field rendering logic similar to above sections -->
+                            @switch (field.type) {
+                            @case (fextType.SELECT) {
+                            <div [class.dynamic-field]="field.id.startsWith('dynamic_')">
+                                <label [for]="field.id" class="form-label" [class.mandatory-label]="field.mandatory">
+                                    {{field.name}}
+                                </label>
+                                <select class="form-select" [id]="field.id" [(ngModel)]="formData[field.id]"
+                                    [name]="field.id">
+                                    <option value="">Select {{field.name.toLowerCase()}}</option>
+                                    <option *ngFor="let option of (selectOptions[field.id] || field.options)"
+                                        [value]="option">
+                                        {{option}}
+                                    </option>
+                                </select>
+                                @if (field.id.startsWith('dynamic_')) {
+                                <i class="bi bi-x-circle remove-field" (click)="removeDynamicField(field.id)"></i>
+                                }
+                            </div>
+                            } @case (fextType.TEXT) {
+                            <div [class.dynamic-field]="field.id.startsWith('dynamic_')">
+                                <label [for]="field.id" class="form-label" [class.mandatory-label]="field.mandatory">
+                                    {{field.name}}
+                                </label>
+                                <input type="text" class="form-control" [id]="field.id"
+                                    [placeholder]="'Enter ' + field.name.toLowerCase()" [(ngModel)]="formData[field.id]"
+                                    [name]="field.id">
+                                @if (field.id.startsWith('dynamic_')) {
+                                <i class="bi bi-x-circle remove-field" (click)="removeDynamicField(field.id)"></i>
+                                }
+                            </div>
+                            }
+                            }
+                        </div>
+                        }
+
+                    </div>
+                </div>
+
+                <!-- Location Information Section -->
+                <div class="form-section" id="locationInfoSection" *ngIf="hasVisibleFields('locationInfoSection')">
+                    <div class="section-title">
+                        <i class="bi bi-geo-alt-fill"></i> Location Information
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3" *ngFor="let field of getFieldsBySection('locationInfoSection')">
+                            <!-- Field rendering logic similar to above sections -->
+                            <div [ngSwitch]="field.type">
+                                <!-- Add field types as needed -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legal & Tax Information Section -->
+                <div class="form-section" id="legalInfoSection" *ngIf="hasVisibleFields('legalInfoSection')">
+                    <div class="section-title">
+                        <i class="bi bi-file-earmark-text-fill"></i> Legal & Tax Information
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3" *ngFor="let field of getFieldsBySection('legalInfoSection')">
+                            <!-- Field rendering logic similar to above sections -->
+                            <div [ngSwitch]="field.type">
+                                <!-- Add field types as needed -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information Section -->
+                <div class="form-section" id="additionalInfoSection" *ngIf="hasVisibleFields('additionalInfoSection')">
+                    <div class="section-title">
+                        <i class="bi bi-card-text"></i> Additional Information
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3" *ngFor="let field of getFieldsBySection('additionalInfoSection')">
+                            <div [ngSwitch]="field.type">
+                                <!-- Textarea -->
+                                <div *ngSwitchCase="'textarea'" [class.dynamic-field]="field.id.startsWith('dynamic_')">
+                                    <label [for]="field.id" class="form-label"
+                                        [class.mandatory-label]="field.mandatory">
+                                        {{field.name}}
+                                    </label>
+                                    <textarea class="form-control" [id]="field.id" rows="3"
+                                        [placeholder]="'Enter ' + field.name.toLowerCase()"
+                                        [(ngModel)]="formData[field.id]" [name]="field.id"></textarea>
+                                    <i *ngIf="field.id.startsWith('dynamic_')" class="bi bi-x-circle remove-field"
+                                        (click)="removeDynamicField(field.id)"></i>
+                                </div>
+
+                                <!-- File Upload -->
+                                <div *ngSwitchCase="'file'" [class.dynamic-field]="field.id.startsWith('dynamic_')">
+                                    <label [for]="field.id" class="form-label"
+                                        [class.mandatory-label]="field.mandatory">
+                                        {{field.name}}
+                                    </label>
+                                    <div class="file-upload">
+                                        <input type="file" [id]="field.id" accept=".pdf,.jpg,.jpeg,.png"
+                                            (change)="updateFileLabel($event, field.id)">
+                                        <label [for]="field.id">
+                                            <i class="bi bi-cloud-upload"></i> Choose file
+                                        </label>
+                                    </div>
+                                    <i *ngIf="field.id.startsWith('dynamic_')" class="bi bi-x-circle remove-field"
+                                        (click)="removeDynamicField(field.id)"></i>
+                                </div>
+
+                                <!-- Add other field types as needed -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="button" class="btn btn-secondary me-2">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Customer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add Field Modal -->
+<div class="modal" [class.show]="showAddFieldModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Field</h5>
+                <button type="button" class="modal-close" (click)="closeAddFieldModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label for="fieldName" class="form-label">Field Name</label>
+                        <input type="text" class="form-control" id="fieldName" placeholder="Enter field name"
+                            [(ngModel)]="newField.name" name="fieldName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="fieldType" class="form-label">Field Type</label>
+                        <select class="form-select" id="fieldType" [(ngModel)]="newField.type" name="fieldType"
+                            required>
+                            <option value="" selected disabled>Select field type</option>
+                            <option value="text">Text</option>
+                            <option value="number">Number</option>
+                            <option value="email">Email</option>
+                            <option value="tel">Phone</option>
+                            <option value="url">URL</option>
+                            <option value="date">Date</option>
+                            <option value="select">Dropdown</option>
+                            <option value="textarea">Textarea</option>
+                            <option value="file">File Upload</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="fieldSection" class="form-label">Section</label>
+                        <select class="form-select" id="fieldSection" [(ngModel)]="newField.section" name="fieldSection"
+                            required>
+                            <option value="" selected disabled>Select section</option>
+                            <option value="customerInfoSection">Customer Information</option>
+                            <option value="contactInfoSection">Contact Information</option>
+                            <option value="businessInfoSection">Business Information</option>
+                            <option value="locationInfoSection">Location Information</option>
+                            <option value="legalInfoSection">Legal & Tax Information</option>
+                            <option value="additionalInfoSection">Additional Information</option>
+                        </select>
+                    </div>
+                    <div class="mb-3" *ngIf="shouldShowOptions()">
+                        <label for="selectOptions" class="form-label">Dropdown Options (comma separated)</label>
+                        <input type="text" class="form-control" id="selectOptions"
+                            placeholder="Option 1, Option 2, Option 3" [(ngModel)]="newField.options"
+                            name="selectOptions">
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="fieldMandatory"
+                                [(ngModel)]="newField.mandatory" name="fieldMandatory">
+                            <label class="form-check-label" for="fieldMandatory">
+                                Make this field mandatory
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="closeAddFieldModal()">Cancel</button>
+                <button type="button" class="btn btn-primary" (click)="addNewField()">Add Field</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Notification -->
+<div class="notification" [class.show]="notification.show" [class.success]="notification.type === 'success'"
+    [class.info]="notification.type === 'info'" [class.error]="notification.type === 'error'">
+    <i class="bi" [class.bi-check-circle-fill]="notification.type === 'success'"
+        [class.bi-info-circle-fill]="notification.type === 'info'"
+        [class.bi-exclamation-circle-fill]="notification.type === 'error'"></i>
+    <div>
+        <strong>{{notification.title}}</strong>
+        <p class="mb-0">{{notification.message}}</p>
+    </div>
+</div>

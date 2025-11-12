@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Customer Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --sidebar-width: 280px;
+        }
+       
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fb;
+            color: #333;
+        }
+       
+        .container-fluid {
+            padding: 0;
+        }
+       
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: var(--sidebar-width);
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+       
+        .sidebar-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+       
+        .sidebar-header h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 0;
+        }
+       
+        .sidebar-header p {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin: 5px 0 0;
+        }
+       
+        .field-group {
+            margin-bottom: 20px;
+        }
+       
+        .field-group-title {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+       
+        .field-group-title i {
+            margin-right: 8px;
+            color: var(--primary-color);
+        }
+       
+        .form-check {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+       
+        .form-check-input {
+            margin-right: 8px;
+        }
+       
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+       
+        .form-check-label {
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            flex-grow: 1;
+        }
+       
+        .form-check-label:hover {
+            color: var(--primary-color);
+        }
+       
+        .mandatory-indicator {
+            color: #dc3545;
+            margin-left: 5px;
+            font-size: 0.8rem;
+        }
+       
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            transition: margin-left 0.3s ease;
+        }
+       
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+        }
+       
+        .form-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+       
+        .form-header h2 {
+            color: var(--dark-color);
+            font-weight: 600;
+            margin: 0;
+        }
+       
+        .form-header p {
+            color: #6c757d;
+            margin: 5px 0 0;
+        }
+       
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+       
+        .form-section.hidden {
+            opacity: 0;
+            transform: translateY(10px);
+            height: 0;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+       
+        .section-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+       
+        .section-title i {
+            margin-right: 10px;
+        }
+       
+        .form-control, .form-select {
+            border-radius: 6px;
+            border: 1px solid #ced4da;
+            padding: 10px 15px;
+            transition: all 0.2s;
+        }
+       
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+        }
+       
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+       
+        .mandatory-label::after {
+            content: " *";
+            color: #dc3545;
+        }
+       
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+       
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(67, 97, 238, 0.3);
+        }
+       
+        .btn-secondary {
+            background-color: #6c757d;
+            border-color: #6c757d;
+            padding: 10px 25px;
+            font-weight: 500;
+        }
+       
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+            padding: 10px 25px;
+            font-weight: 500;
+        }
+       
+        .toggle-sidebar {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+       
+        .toggle-sidebar:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+       
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+       
+        .main-content.expanded {
+            margin-left: 0;
+        }
+       
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            width: 100%;
+        }
+       
+        .file-upload input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+       
+        .file-upload label {
+            display: block;
+            padding: 10px 15px;
+            background-color: #f8f9fa;
+            border: 1px dashed #ced4da;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+       
+        .file-upload label:hover {
+            background-color: #e9ecef;
+            border-color: var(--primary-color);
+        }
+       
+        .file-upload label i {
+            margin-right: 8px;
+            color: var(--primary-color);
+        }
+       
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+        }
+       
+        .notification.show {
+            transform: translateX(0);
+        }
+       
+        .notification i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+       
+        .notification.success i {
+            color: #28a745;
+        }
+       
+        .notification.info i {
+            color: #17a2b8;
+        }
+       
+        .notification.error i {
+            color: #dc3545;
+        }
+       
+        .dynamic-field {
+            position: relative;
+            padding-right: 30px;
+        }
+       
+        .remove-field {
+            position: absolute;
+            right: 5px;
+            top: 35px;
+            color: #dc3545;
+            cursor: pointer;
+            z-index: 10;
+        }
+       
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1050;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            overflow: auto;
+        }
+       
+        .modal.show {
+            display: block;
+        }
+       
+        .modal-dialog {
+            margin: 50px auto;
+            max-width: 500px;
+        }
+       
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+       
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+       
+        .modal-title {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+       
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6c757d;
+        }
+       
+        .modal-body {
+            padding: 20px;
+        }
+       
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+       
+        .customization-tabs {
+            margin-bottom: 20px;
+        }
+       
+        .nav-tabs {
+            border-bottom: 1px solid #e9ecef;
+        }
+       
+        .nav-tabs .nav-link {
+            color: var(--dark-color);
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 8px 15px;
+            margin-right: 5px;
+        }
+       
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            background: none;
+        }
+       
+        .tab-content {
+            padding-top: 15px;
+        }
+       
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                transform: translateX(-100%);
+            }
+           
+            .sidebar.active {
+                transform: translateX(0);
+            }
+           
+            .main-content {
+                margin-left: 0;
+            }
+           
+            .toggle-sidebar {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Toggle Button for Mobile -->
+        <button class="toggle-sidebar d-md-none" id="toggleSidebar">
+            <i class="bi bi-list"></i>
+        </button>
+       
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h4>Field Configuration</h4>
+                <p>Customize your form fields</p>
+            </div>
+           
+            <div class="customization-tabs">
+                <ul class="nav nav-tabs" id="configTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="visibility-tab" data-bs-toggle="tab" data-bs-target="#visibility" type="button" role="tab">Visibility</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="mandatory-tab" data-bs-toggle="tab" data-bs-target="#mandatory" type="button" role="tab">Mandatory</button>
+                    </li>
+                </ul>
+               
+                <div class="tab-content" id="configTabContent">
+                    <!-- Visibility Tab -->
+                    <div class="tab-pane fade show active" id="visibility" role="tabpanel">
+                        <div class="field-group">
+                            <div class="field-group-title">
+                                <i class="bi bi-person-fill"></i> Customer Information
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleCustomerGroup" checked>
+                                <label class="form-check-label" for="toggleCustomerGroup">Customer Group</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleCustomerTitle" checked>
+                                <label class="form-check-label" for="toggleCustomerTitle">Customer Title</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleCustomerName" checked>
+                                <label class="form-check-label" for="toggleCustomerName">Customer Name</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleCompanyName" checked>
+                                <label class="form-check-label" for="toggleCompanyName">Company Name</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleChooseStaff" checked>
+                                <label class="form-check-label" for="toggleChooseStaff">Choose Staff</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleSource" checked>
+                                <label class="form-check-label" for="toggleSource">Source</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleOfferType" checked>
+                                <label class="form-check-label" for="toggleOfferType">Offer Type</label>
+                            </div>
+                        </div>
+                       
+                        <div class="field-group">
+                            <div class="field-group-title">
+                                <i class="bi bi-telephone-fill"></i> Contact Information
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleContactNumber" checked>
+                                <label class="form-check-label" for="toggleContactNumber">Contact Number</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleEmail" checked>
+                                <label class="form-check-label" for="toggleEmail">E-mail Address</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleWebsite" checked>
+                                <label class="form-check-label" for="toggleWebsite">Website</label>
+                            </div>
+                        </div>
+                       
+                        <div class="field-group">
+                            <div class="field-group-title">
+                                <i class="bi bi-building"></i> Business Information
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleIndustryType" checked>
+                                <label class="form-check-label" for="toggleIndustryType">Industry Type</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleCustomerReference" checked>
+                                <label class="form-check-label" for="toggleCustomerReference">Customer Reference</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleBranchAccess" checked>
+                                <label class="form-check-label" for="toggleBranchAccess">Branch Access</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="togglePaymentTerms" checked>
+                                <label class="form-check-label" for="togglePaymentTerms">Payment Terms</label>
+                            </div>
+                        </div>
+                       
+                        <div class="field-group">
+                            <div class="field-group-title">
+                                <i class="bi bi-geo-alt-fill"></i> Location Information
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleCountry" checked>
+                                <label class="form-check-label" for="toggleCountry">Country</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleState" checked>
+                                <label class="form-check-label" for="toggleState">State</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleCity" checked>
+                                <label class="form-check-label" for="toggleCity">City</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleZipCode" checked>
+                                <label class="form-check-label" for="toggleZipCode">Zip Code</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleAddress" checked>
+                                <label class="form-check-label" for="toggleAddress">Address</label>
+                            </div>
+                        </div>
+                       
+                        <div class="field-group">
+                            <div class="field-group-title">
+                                <i class="bi bi-file-earmark-text-fill"></i> Legal & Tax Information
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleTaxNumber" checked>
+                                <label class="form-check-label" for="toggleTaxNumber">Tax Number</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="togglePANNumber" checked>
+                                <label class="form-check-label" for="togglePANNumber">PAN Number</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleRegistrationNo" checked>
+                                <label class="form-check-label" for="toggleRegistrationNo">Registration No.</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleStateCode" checked>
+                                <label class="form-check-label" for="toggleStateCode">State Code</label>
+                            </div>
+                        </div>
+                       
+                        <div class="field-group">
+                            <div class="field-group-title">
+                                <i class="bi bi-card-text"></i> Additional Information
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleDescription" checked>
+                                <label class="form-check-label" for="toggleDescription">Description</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleCustomerGroup2" checked>
+                                <label class="form-check-label" for="toggleCustomerGroup2">Customer Group (Additional)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleCustomerDoc" checked>
+                                <label class="form-check-label" for="toggleCustomerDoc">Customer Identification Document</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="toggleCustomerCheck" checked>
+                                <label class="form-check-label" for="toggleCustomerCheck">Customer Cancelled Check</label>
+                            </div>
+                        </div>
+                       
+                        <div class="mt-4">
+                            <button class="btn btn-primary w-100" id="showAllFields">
+                                <i class="bi bi-eye-fill me-2"></i>Show All Fields
+                            </button>
+                            <button class="btn btn-secondary w-100 mt-2" id="hideAllFields">
+                                <i class="bi bi-eye-slash-fill me-2"></i>Hide All Fields
+                            </button>
+                        </div>
+                    </div>
+                   
+                    <!-- Mandatory Tab -->
+                    <div class="tab-pane fade" id="mandatory" role="tabpanel">
+                        <div class="field-group">
+                            <div class="field-group-title">
+                                <i class="bi bi-person-fill"></i> Customer Information
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryCustomerGroup">
+                                <label class="form-check-label" for="mandatoryCustomerGroup">Customer Group</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryCustomerTitle">
+                                <label class="form-check-label" for="mandatoryCustomerTitle">Customer Title</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryCustomerName" checked>
+                                <label class="form-check-label" for="mandatoryCustomerName">Customer Name</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryCompanyName">
+                                <label class="form-check-label" for="mandatoryCompanyName">Company Name</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryChooseStaff">
+                                <label class="form-check-label" for="mandatoryChooseStaff">Choose Staff</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatorySource">
+                                <label class="form-check-label" for="mandatorySource">Source</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryOfferType">
+                                <label class="form-check-label" for="mandatoryOfferType">Offer Type</label>
+                            </div>
+                        </div>
+                       
+                        <div class="field-group">
+                            <div class="field-group-title">
+                                <i class="bi bi-telephone-fill"></i> Contact Information
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryContactNumber" checked>
+                                <label class="form-check-label" for="mandatoryContactNumber">Contact Number</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryEmail" checked>
+                                <label class="form-check-label" for="mandatoryEmail">E-mail Address</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryWebsite">
+                                <label class="form-check-label" for="mandatoryWebsite">Website</label>
+                            </div>
+                        </div>
+                       
+                        <div class="field-group">
+                            <div class="field-group-title">
+                                <i class="bi bi-building"></i> Business Information
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryIndustryType">
+                                <label class="form-check-label" for="mandatoryIndustryType">Industry Type</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryCustomerReference">
+                                <label class="form-check-label" for="mandatoryCustomerReference">Customer Reference</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryBranchAccess">
+                                <label class="form-check-label" for="mandatoryBranchAccess">Branch Access</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryPaymentTerms">
+                                <label class="form-check-label" for="mandatoryPaymentTerms">Payment Terms</label>
+                            </div>
+                        </div>
+                       
+                        <div class="field-group">
+                            <div class="field-group-title">
+                                <i class="bi bi-geo-alt-fill"></i> Location Information
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryCountry">
+                                <label class="form-check-label" for="mandatoryCountry">Country</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryState">
+                                <label class="form-check-label" for="mandatoryState">State</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryCity">
+                                <label class="form-check-label" for="mandatoryCity">City</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryZipCode">
+                                <label class="form-check-label" for="mandatoryZipCode">Zip Code</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryAddress">
+                                <label class="form-check-label" for="mandatoryAddress">Address</label>
+                            </div>
+                        </div>
+                       
+                        <div class="field-group">
+                            <div class="field-group-title">
+                                <i class="bi bi-file-earmark-text-fill"></i> Legal & Tax Information
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryTaxNumber">
+                                <label class="form-check-label" for="mandatoryTaxNumber">Tax Number</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryPANNumber">
+                                <label class="form-check-label" for="mandatoryPANNumber">PAN Number</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryRegistrationNo">
+                                <label class="form-check-label" for="mandatoryRegistrationNo">Registration No.</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryStateCode">
+                                <label class="form-check-label" for="mandatoryStateCode">State Code</label>
+                            </div>
+                        </div>
+                       
+                        <div class="field-group">
+                            <div class="field-group-title">
+                                <i class="bi bi-card-text"></i> Additional Information
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryDescription">
+                                <label class="form-check-label" for="mandatoryDescription">Description</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryCustomerGroup2">
+                                <label class="form-check-label" for="mandatoryCustomerGroup2">Customer Group (Additional)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryCustomerDoc">
+                                <label class="form-check-label" for="mandatoryCustomerDoc">Customer Identification Document</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mandatoryCustomerCheck">
+                                <label class="form-check-label" for="mandatoryCustomerCheck">Customer Cancelled Check</label>
+                            </div>
+                        </div>
+                       
+                        <div class="mt-4">
+                            <button class="btn btn-primary w-100" id="setAllMandatory">
+                                <i class="bi bi-check-square-fill me-2"></i>Set All Mandatory
+                            </button>
+                            <button class="btn btn-secondary w-100 mt-2" id="clearAllMandatory">
+                                <i class="bi bi-square me-2"></i>Clear All Mandatory
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+            <div class="mt-4">
+                <button class="btn btn-success w-100" id="addFieldBtn">
+                    <i class="bi bi-plus-circle-fill me-2"></i>Add New Field
+                </button>
+            </div>
+        </div>
+       
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Customer Information Form</h2>
+                    <p>Fill in the customer details below. Fields can be customized from the sidebar.</p>
+                </div>
+               
+                <form id="customerForm">
+                    <!-- Customer Information Section -->
+                    <div class="form-section" id="customerInfoSection">
+                        <div class="section-title">
+                            <i class="bi bi-person-fill"></i> Customer Information
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="customerGroupField">
+                                <label for="customerGroup" class="form-label">Customer Group</label>
+                                <select class="form-select" id="customerGroup">
+                                    <option selected>Select a group</option>
+                                    <option value="1">Individual</option>
+                                    <option value="2">Business</option>
+                                    <option value="3">Enterprise</option>
+                                    <option value="4">VIP</option>
+                                </select>
+                            </div>
+                           
+                            <div class="col-md-6 mb-3" id="customerTitleField">
+                                <label for="customerTitle" class="form-label">Customer Title</label>
+                                <select class="form-select" id="customerTitle">
+                                    <option selected>Select a title</option>
+                                    <option value="mr">Mr.</option>
+                                    <option value="mrs">Mrs.</option>
+                                    <option value="ms">Ms.</option>
+                                    <option value="dr">Dr.</option>
+                                    <option value="prof">Prof.</option>
+                                </select>
+                            </div>
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="customerNameField">
+                                <label for="customerName" class="form-label">Customer Name</label>
+                                <input type="text" class="form-control" id="customerName" placeholder="Enter customer name">
+                            </div>
+                           
+                            <div class="col-md-6 mb-3" id="companyNameField">
+                                <label for="companyName" class="form-label">Company Name</label>
+                                <input type="text" class="form-control" id="companyName" placeholder="Enter company name">
+                            </div>
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="chooseStaffField">
+                                <label for="chooseStaff" class="form-label">Choose Staff</label>
+                                <select class="form-select" id="chooseStaff">
+                                    <option selected>Select staff member</option>
+                                    <option value="1">John Smith</option>
+                                    <option value="2">Sarah Johnson</option>
+                                    <option value="3">Michael Brown</option>
+                                    <option value="4">Emily Davis</option>
+                                </select>
+                            </div>
+                           
+                            <div class="col-md-6 mb-3" id="sourceField">
+                                <label for="source" class="form-label">Source</label>
+                                <select class="form-select" id="source">
+                                    <option selected>Select source</option>
+                                    <option value="website">Website</option>
+                                    <option value="referral">Referral</option>
+                                    <option value="social">Social Media</option>
+                                    <option value="email">Email Campaign</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="offerTypeField">
+                                <label for="offerType" class="form-label">Offer Type</label>
+                                <select class="form-select" id="offerType">
+                                    <option selected>Select offer type</option>
+                                    <option value="standard">Standard</option>
+                                    <option value="premium">Premium</option>
+                                    <option value="custom">Custom</option>
+                                    <option value="trial">Trial</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <!-- Contact Information Section -->
+                    <div class="form-section" id="contactInfoSection">
+                        <div class="section-title">
+                            <i class="bi bi-telephone-fill"></i> Contact Information
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="contactNumberField">
+                                <label for="contactNumber" class="form-label">Contact Number</label>
+                                <input type="tel" class="form-control" id="contactNumber" placeholder="Enter contact number">
+                            </div>
+                           
+                            <div class="col-md-6 mb-3" id="emailField">
+                                <label for="email" class="form-label">E-mail Address</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter email address">
+                            </div>
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="websiteField">
+                                <label for="website" class="form-label">Website</label>
+                                <input type="url" class="form-control" id="website" placeholder="Enter website URL">
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <!-- Business Information Section -->
+                    <div class="form-section" id="businessInfoSection">
+                        <div class="section-title">
+                            <i class="bi bi-building"></i> Business Information
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="industryTypeField">
+                                <label for="industryType" class="form-label">Industry Type</label>
+                                <select class="form-select" id="industryType">
+                                    <option selected>Select industry</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="finance">Finance</option>
+                                    <option value="retail">Retail</option>
+                                    <option value="manufacturing">Manufacturing</option>
+                                    <option value="education">Education</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                           
+                            <div class="col-md-6 mb-3" id="customerReferenceField">
+                                <label for="customerReference" class="form-label">Customer Reference</label>
+                                <input type="text" class="form-control" id="customerReference" placeholder="Enter reference number">
+                            </div>
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="branchAccessField">
+                                <label for="branchAccess" class="form-label">Branch Access</label>
+                                <select class="form-select" id="branchAccess">
+                                    <option selected>Select branch</option>
+                                    <option value="headquarters">Headquarters</option>
+                                    <option value="north">North Branch</option>
+                                    <option value="south">South Branch</option>
+                                    <option value="east">East Branch</option>
+                                    <option value="west">West Branch</option>
+                                    <option value="all">All Branches</option>
+                                </select>
+                            </div>
+                           
+                            <div class="col-md-6 mb-3" id="paymentTermsField">
+                                <label for="paymentTerms" class="form-label">Payment Terms</label>
+                                <select class="form-select" id="paymentTerms">
+                                    <option selected>Select payment terms</option>
+                                    <option value="net15">Net 15</option>
+                                    <option value="net30">Net 30</option>
+                                    <option value="net60">Net 60</option>
+                                    <option value="net90">Net 90</option>
+                                    <option value="cod">Cash on Delivery</option>
+                                    <option value="advance">Advance Payment</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <!-- Location Information Section -->
+                    <div class="form-section" id="locationInfoSection">
+                        <div class="section-title">
+                            <i class="bi bi-geo-alt-fill"></i> Location Information
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="countryField">
+                                <label for="country" class="form-label">Country</label>
+                                <select class="form-select" id="country">
+                                    <option selected>Select country</option>
+                                    <option value="us">United States</option>
+                                    <option value="uk">United Kingdom</option>
+                                    <option value="ca">Canada</option>
+                                    <option value="au">Australia</option>
+                                    <option value="in">India</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                           
+                            <div class="col-md-6 mb-3" id="stateField">
+                                <label for="state" class="form-label">State</label>
+                                <input type="text" class="form-control" id="state" placeholder="Enter state">
+                            </div>
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="cityField">
+                                <label for="city" class="form-label">City</label>
+                                <input type="text" class="form-control" id="city" placeholder="Enter city">
+                            </div>
+                           
+                            <div class="col-md-6 mb-3" id="zipCodeField">
+                                <label for="zipCode" class="form-label">Zip Code</label>
+                                <input type="text" class="form-control" id="zipCode" placeholder="Enter zip code">
+                            </div>
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-12 mb-3" id="addressField">
+                                <label for="address" class="form-label">Address</label>
+                                <textarea class="form-control" id="address" rows="3" placeholder="Enter complete address"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <!-- Legal & Tax Information Section -->
+                    <div class="form-section" id="legalInfoSection">
+                        <div class="section-title">
+                            <i class="bi bi-file-earmark-text-fill"></i> Legal & Tax Information
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="taxNumberField">
+                                <label for="taxNumber" class="form-label">Tax Number</label>
+                                <input type="text" class="form-control" id="taxNumber" placeholder="Enter tax number">
+                            </div>
+                           
+                            <div class="col-md-6 mb-3" id="panNumberField">
+                                <label for="panNumber" class="form-label">PAN Number</label>
+                                <input type="text" class="form-control" id="panNumber" placeholder="Enter PAN number">
+                            </div>
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="registrationNoField">
+                                <label for="registrationNo" class="form-label">Registration No.</label>
+                                <input type="text" class="form-control" id="registrationNo" placeholder="Enter registration number">
+                            </div>
+                           
+                            <div class="col-md-6 mb-3" id="stateCodeField">
+                                <label for="stateCode" class="form-label">State Code</label>
+                                <input type="text" class="form-control" id="stateCode" placeholder="Enter state code">
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <!-- Additional Information Section -->
+                    <div class="form-section" id="additionalInfoSection">
+                        <div class="section-title">
+                            <i class="bi bi-card-text"></i> Additional Information
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-12 mb-3" id="descriptionField">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" rows="4" placeholder="Enter any additional information or notes"></textarea>
+                            </div>
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="customerGroup2Field">
+                                <label for="customerGroup2" class="form-label">Customer Group (Additional)</label>
+                                <select class="form-select" id="customerGroup2">
+                                    <option selected>Select additional group</option>
+                                    <option value="1">Priority</option>
+                                    <option value="2">Regular</option>
+                                    <option value="3">Seasonal</option>
+                                    <option value="4">One-time</option>
+                                </select>
+                            </div>
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="customerDocField">
+                                <label for="customerDoc" class="form-label">Customer Identification Document</label>
+                                <div class="file-upload">
+                                    <input type="file" id="customerDoc" accept=".pdf,.jpg,.jpeg,.png">
+                                    <label for="customerDoc">
+                                        <i class="bi bi-cloud-upload"></i> Choose file
+                                    </label>
+                                </div>
+                            </div>
+                           
+                            <div class="col-md-6 mb-3" id="customerCheckField">
+                                <label for="customerCheck" class="form-label">Customer Cancelled Check</label>
+                                <div class="file-upload">
+                                    <input type="file" id="customerCheck" accept=".pdf,.jpg,.jpeg,.png">
+                                    <label for="customerCheck">
+                                        <i class="bi bi-cloud-upload"></i> Choose file
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="d-flex justify-content-end mt-4">
+                        <button type="button" class="btn btn-secondary me-2">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Customer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+   
+    <!-- Add Field Modal -->
+    <div class="modal" id="addFieldModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Field</h5>
+                    <button type="button" class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="addFieldForm">
+                        <div class="mb-3">
+                            <label for="fieldName" class="form-label">Field Name</label>
+                            <input type="text" class="form-control" id="fieldName" placeholder="Enter field name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="fieldType" class="form-label">Field Type</label>
+                            <select class="form-select" id="fieldType" required>
+                                <option value="" selected disabled>Select field type</option>
+                                <option value="text">Text</option>
+                                <option value="number">Number</option>
+                                <option value="email">Email</option>
+                                <option value="tel">Phone</option>
+                                <option value="url">URL</option>
+                                <option value="date">Date</option>
+                                <option value="select">Dropdown</option>
+                                <option value="textarea">Textarea</option>
+                                <option value="file">File Upload</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="fieldSection" class="form-label">Section</label>
+                            <select class="form-select" id="fieldSection" required>
+                                <option value="" selected disabled>Select section</option>
+                                <option value="customerInfoSection">Customer Information</option>
+                                <option value="contactInfoSection">Contact Information</option>
+                                <option value="businessInfoSection">Business Information</option>
+                                <option value="locationInfoSection">Location Information</option>
+                                <option value="legalInfoSection">Legal & Tax Information</option>
+                                <option value="additionalInfoSection">Additional Information</option>
+                            </select>
+                        </div>
+                        <div class="mb-3" id="selectOptionsContainer" style="display: none;">
+                            <label for="selectOptions" class="form-label">Dropdown Options (comma separated)</label>
+                            <input type="text" class="form-control" id="selectOptions" placeholder="Option 1, Option 2, Option 3">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="fieldMandatory">
+                                <label class="form-check-label" for="fieldMandatory">
+                                    Make this field mandatory
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelAddField">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="confirmAddField">Add Field</button>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="bi bi-check-circle-fill"></i>
+        <div>
+            <strong id="notificationTitle">Success!</strong>
+            <p id="notificationMessage" class="mb-0">Your changes have been saved.</p>
+        </div>
+    </div>
+   
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle sidebar on mobile
+            const toggleSidebarBtn = document.getElementById('toggleSidebar');
+            const sidebar = document.getElementById('sidebar');
+           
+            if (toggleSidebarBtn) {
+                toggleSidebarBtn.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+           
+            // Field visibility toggles
+            const fieldToggles = {
+                'toggleCustomerGroup': 'customerGroupField',
+                'toggleCustomerTitle': 'customerTitleField',
+                'toggleCustomerName': 'customerNameField',
+                'toggleCompanyName': 'companyNameField',
+                'toggleChooseStaff': 'chooseStaffField',
+                'toggleSource': 'sourceField',
+                'toggleOfferType': 'offerTypeField',
+                'toggleContactNumber': 'contactNumberField',
+                'toggleEmail': 'emailField',
+                'toggleWebsite': 'websiteField',
+                'toggleIndustryType': 'industryTypeField',
+                'toggleCustomerReference': 'customerReferenceField',
+                'toggleBranchAccess': 'branchAccessField',
+                'togglePaymentTerms': 'paymentTermsField',
+                'toggleCountry': 'countryField',
+                'toggleState': 'stateField',
+                'toggleCity': 'cityField',
+                'toggleZipCode': 'zipCodeField',
+                'toggleAddress': 'addressField',
+                'toggleTaxNumber': 'taxNumberField',
+                'togglePANNumber': 'panNumberField',
+                'toggleRegistrationNo': 'registrationNoField',
+                'toggleStateCode': 'stateCodeField',
+                'toggleDescription': 'descriptionField',
+                'toggleCustomerGroup2': 'customerGroup2Field',
+                'toggleCustomerDoc': 'customerDocField',
+                'toggleCustomerCheck': 'customerCheckField'
+            };
+           
+            // Add event listeners to all visibility toggles
+            Object.keys(fieldToggles).forEach(toggleId => {
+                const toggle = document.getElementById(toggleId);
+                const field = document.getElementById(fieldToggles[toggleId]);
+               
+                if (toggle && field) {
+                    toggle.addEventListener('change', function() {
+                        if (this.checked) {
+                            field.style.display = 'block';
+                            showNotification('Field Shown', `${field.querySelector('label').textContent} is now visible`, 'info');
+                        } else {
+                            field.style.display = 'none';
+                            showNotification('Field Hidden', `${field.querySelector('label').textContent} is now hidden`, 'info');
+                        }
+                    });
+                }
+            });
+           
+            // Show all fields button
+            document.getElementById('showAllFields').addEventListener('click', function() {
+                Object.keys(fieldToggles).forEach(toggleId => {
+                    const toggle = document.getElementById(toggleId);
+                    const field = document.getElementById(fieldToggles[toggleId]);
+                   
+                    if (toggle && field) {
+                        toggle.checked = true;
+                        field.style.display = 'block';
+                    }
+                });
+                showNotification('All Fields Shown', 'All form fields are now visible', 'success');
+            });
+           
+            // Hide all fields button
+            document.getElementById('hideAllFields').addEventListener('click', function() {
+                Object.keys(fieldToggles).forEach(toggleId => {
+                    const toggle = document.getElementById(toggleId);
+                    const field = document.getElementById(fieldToggles[toggleId]);
+                   
+                    if (toggle && field) {
+                        toggle.checked = false;
+                        field.style.display = 'none';
+                    }
+                });
+                showNotification('All Fields Hidden', 'All form fields are now hidden', 'info');
+            });
+           
+            // Mandatory field toggles
+            const mandatoryToggles = {
+                'mandatoryCustomerGroup': 'customerGroupField',
+                'mandatoryCustomerTitle': 'customerTitleField',
+                'mandatoryCustomerName': 'customerNameField',
+                'mandatoryCompanyName': 'companyNameField',
+                'mandatoryChooseStaff': 'chooseStaffField',
+                'mandatorySource': 'sourceField',
+                'mandatoryOfferType': 'offerTypeField',
+                'mandatoryContactNumber': 'contactNumberField',
+                'mandatoryEmail': 'emailField',
+                'mandatoryWebsite': 'websiteField',
+                'mandatoryIndustryType': 'industryTypeField',
+                'mandatoryCustomerReference': 'customerReferenceField',
+                'mandatoryBranchAccess': 'branchAccessField',
+                'mandatoryPaymentTerms': 'paymentTermsField',
+                'mandatoryCountry': 'countryField',
+                'mandatoryState': 'stateField',
+                'mandatoryCity': 'cityField',
+                'mandatoryZipCode': 'zipCodeField',
+                'mandatoryAddress': 'addressField',
+                'mandatoryTaxNumber': 'taxNumberField',
+                'mandatoryPANNumber': 'panNumberField',
+                'mandatoryRegistrationNo': 'registrationNoField',
+                'mandatoryStateCode': 'stateCodeField',
+                'mandatoryDescription': 'descriptionField',
+                'mandatoryCustomerGroup2': 'customerGroup2Field',
+                'mandatoryCustomerDoc': 'customerDocField',
+                'mandatoryCustomerCheck': 'customerCheckField'
+            };
+           
+            // Add event listeners to all mandatory toggles
+            Object.keys(mandatoryToggles).forEach(toggleId => {
+                const toggle = document.getElementById(toggleId);
+                const field = document.getElementById(mandatoryToggles[toggleId]);
+               
+                if (toggle && field) {
+                    toggle.addEventListener('change', function() {
+                        const label = field.querySelector('label');
+                        if (this.checked) {
+                            label.classList.add('mandatory-label');
+                            showNotification('Field Made Mandatory', `${label.textContent.replace(' *', '')} is now mandatory`, 'info');
+                        } else {
+                            label.classList.remove('mandatory-label');
+                            showNotification('Field Made Optional', `${label.textContent} is now optional`, 'info');
+                        }
+                    });
+                }
+            });
+           
+            // Set all mandatory button
+            document.getElementById('setAllMandatory').addEventListener('click', function() {
+                Object.keys(mandatoryToggles).forEach(toggleId => {
+                    const toggle = document.getElementById(toggleId);
+                    const field = document.getElementById(mandatoryToggles[toggleId]);
+                   
+                    if (toggle && field) {
+                        toggle.checked = true;
+                        field.querySelector('label').classList.add('mandatory-label');
+                    }
+                });
+                showNotification('All Fields Made Mandatory', 'All form fields are now mandatory', 'success');
+            });
+           
+            // Clear all mandatory button
+            document.getElementById('clearAllMandatory').addEventListener('click', function() {
+                Object.keys(mandatoryToggles).forEach(toggleId => {
+                    const toggle = document.getElementById(toggleId);
+                    const field = document.getElementById(mandatoryToggles[toggleId]);
+                   
+                    if (toggle && field) {
+                        toggle.checked = false;
+                        field.querySelector('label').classList.remove('mandatory-label');
+                    }
+                });
+                showNotification('All Fields Made Optional', 'All form fields are now optional', 'info');
+            });
+           
+            // Initialize default mandatory fields
+            document.getElementById('mandatoryCustomerName').checked = true;
+            document.getElementById('customerNameField').querySelector('label').classList.add('mandatory-label');
+            document.getElementById('mandatoryContactNumber').checked = true;
+            document.getElementById('contactNumberField').querySelector('label').classList.add('mandatory-label');
+            document.getElementById('mandatoryEmail').checked = true;
+            document.getElementById('emailField').querySelector('label').classList.add('mandatory-label');
+           
+            // Add field modal
+            const addFieldBtn = document.getElementById('addFieldBtn');
+            const addFieldModal = document.getElementById('addFieldModal');
+            const closeModal = document.getElementById('closeModal');
+            const cancelAddField = document.getElementById('cancelAddField');
+            const confirmAddField = document.getElementById('confirmAddField');
+            const fieldType = document.getElementById('fieldType');
+            const selectOptionsContainer = document.getElementById('selectOptionsContainer');
+           
+            // Open modal
+            addFieldBtn.addEventListener('click', function() {
+                addFieldModal.classList.add('show');
+            });
+           
+            // Close modal
+            closeModal.addEventListener('click', function() {
+                addFieldModal.classList.remove('show');
+                document.getElementById('addFieldForm').reset();
+                selectOptionsContainer.style.display = 'none';
+            });
+           
+            cancelAddField.addEventListener('click', function() {
+                addFieldModal.classList.remove('show');
+                document.getElementById('addFieldForm').reset();
+                selectOptionsContainer.style.display = 'none';
+            });
+           
+            // Show/hide select options based on field type
+            fieldType.addEventListener('change', function() {
+                if (this.value === 'select') {
+                    selectOptionsContainer.style.display = 'block';
+                } else {
+                    selectOptionsContainer.style.display = 'none';
+                }
+            });
+           
+            // Add new field
+            confirmAddField.addEventListener('click', function() {
+                const fieldName = document.getElementById('fieldName').value;
+                const fieldTypeValue = document.getElementById('fieldType').value;
+                const fieldSection = document.getElementById('fieldSection').value;
+                const fieldMandatory = document.getElementById('fieldMandatory').checked;
+                const selectOptions = document.getElementById('selectOptions').value;
+               
+                if (!fieldName || !fieldTypeValue || !fieldSection) {
+                    showNotification('Error', 'Please fill in all required fields', 'error');
+                    return;
+                }
+               
+                if (fieldTypeValue === 'select' && !selectOptions) {
+                    showNotification('Error', 'Please provide options for the dropdown field', 'error');
+                    return;
+                }
+               
+                // Create a unique ID for the new field
+                const fieldId = 'dynamic_' + Date.now();
+                const toggleId = 'toggle_' + fieldId;
+                const mandatoryId = 'mandatory_' + fieldId;
+               
+                // Create the field HTML based on type
+                let fieldHtml = '';
+                let fieldLabelClass = fieldMandatory ? 'form-label mandatory-label' : 'form-label';
+               
+                switch (fieldTypeValue) {
+                    case 'text':
+                    case 'number':
+                    case 'email':
+                    case 'tel':
+                    case 'url':
+                    case 'date':
+                        fieldHtml = `
+                            <div class="col-md-6 mb-3 dynamic-field" id="${fieldId}Field">
+                                <label for="${fieldId}" class="${fieldLabelClass}">${fieldName}</label>
+                                <input type="${fieldTypeValue}" class="form-control" id="${fieldId}" placeholder="Enter ${fieldName.toLowerCase()}">
+                                <i class="bi bi-x-circle remove-field" data-field="${fieldId}Field"></i>
+                            </div>
+                        `;
+                        break;
+                    case 'textarea':
+                        fieldHtml = `
+                            <div class="col-md-12 mb-3 dynamic-field" id="${fieldId}Field">
+                                <label for="${fieldId}" class="${fieldLabelClass}">${fieldName}</label>
+                                <textarea class="form-control" id="${fieldId}" rows="3" placeholder="Enter ${fieldName.toLowerCase()}"></textarea>
+                                <i class="bi bi-x-circle remove-field" data-field="${fieldId}Field"></i>
+                            </div>
+                        `;
+                        break;
+                    case 'select':
+                        const options = selectOptions.split(',').map(option =>
+                            `<option value="${option.trim()}">${option.trim()}</option>`
+                        ).join('');
+                        fieldHtml = `
+                            <div class="col-md-6 mb-3 dynamic-field" id="${fieldId}Field">
+                                <label for="${fieldId}" class="${fieldLabelClass}">${fieldName}</label>
+                                <select class="form-select" id="${fieldId}">
+                                    <option selected>Select ${fieldName.toLowerCase()}</option>
+                                    ${options}
+                                </select>
+                                <i class="bi bi-x-circle remove-field" data-field="${fieldId}Field"></i>
+                            </div>
+                        `;
+                        break;
+                    case 'file':
+                        fieldHtml = `
+                            <div class="col-md-6 mb-3 dynamic-field" id="${fieldId}Field">
+                                <label for="${fieldId}" class="${fieldLabelClass}">${fieldName}</label>
+                                <div class="file-upload">
+                                    <input type="file" id="${fieldId}" accept=".pdf,.jpg,.jpeg,.png">
+                                    <label for="${fieldId}">
+                                        <i class="bi bi-cloud-upload"></i> Choose file
+                                    </label>
+                                </div>
+                                <i class="bi bi-x-circle remove-field" data-field="${fieldId}Field"></i>
+                            </div>
+                        `;
+                        break;
+                }
+               
+                // Add the field to the selected section
+                const section = document.getElementById(fieldSection);
+                const sectionContent = section.querySelector('.row');
+                sectionContent.insertAdjacentHTML('beforeend', fieldHtml);
+               
+                // Add toggle to visibility tab
+                const visibilityTab = document.getElementById('visibility');
+                const fieldGroup = visibilityTab.querySelector('.field-group');
+                const lastFieldGroup = Array.from(visibilityTab.querySelectorAll('.field-group')).pop();
+               
+                const toggleHtml = `
+                    <div class="form-check dynamic-toggle" data-field="${fieldId}Field">
+                        <input class="form-check-input" type="checkbox" id="${toggleId}" checked>
+                        <label class="form-check-label" for="${toggleId}">${fieldName}</label>
+                    </div>
+                `;
+                lastFieldGroup.insertAdjacentHTML('beforeend', toggleHtml);
+               
+                // Add toggle to mandatory tab
+                const mandatoryTab = document.getElementById('mandatory');
+                const lastMandatoryGroup = Array.from(mandatoryTab.querySelectorAll('.field-group')).pop();
+               
+                const mandatoryHtml = `
+                    <div class="form-check dynamic-mandatory" data-field="${fieldId}Field">
+                        <input class="form-check-input" type="checkbox" id="${mandatoryId}" ${fieldMandatory ? 'checked' : ''}>
+                        <label class="form-check-label" for="${mandatoryId}">${fieldName}</label>
+                    </div>
+                `;
+                lastMandatoryGroup.insertAdjacentHTML('beforeend', mandatoryHtml);
+               
+                // Add event listeners for the new field's toggle
+                const newToggle = document.getElementById(toggleId);
+                const newField = document.getElementById(fieldId + 'Field');
+               
+                newToggle.addEventListener('change', function() {
+                    if (this.checked) {
+                        newField.style.display = 'block';
+                        showNotification('Field Shown', `${fieldName} is now visible`, 'info');
+                    } else {
+                        newField.style.display = 'none';
+                        showNotification('Field Hidden', `${fieldName} is now hidden`, 'info');
+                    }
+                });
+               
+                // Add event listener for the new field's mandatory toggle
+                const newMandatoryToggle = document.getElementById(mandatoryId);
+                const newFieldLabel = newField.querySelector('label');
+               
+                newMandatoryToggle.addEventListener('change', function() {
+                    if (this.checked) {
+                        newFieldLabel.classList.add('mandatory-label');
+                        showNotification('Field Made Mandatory', `${fieldName} is now mandatory`, 'info');
+                    } else {
+                        newFieldLabel.classList.remove('mandatory-label');
+                        showNotification('Field Made Optional', `${fieldName} is now optional`, 'info');
+                    }
+                });
+               
+                // Add event listener for the remove field button
+                const removeFieldBtn = newField.querySelector('.remove-field');
+                removeFieldBtn.addEventListener('click', function() {
+                    const fieldToRemove = document.getElementById(this.dataset.field);
+                    const toggleToRemove = document.getElementById('toggle_' + this.dataset.field.replace('Field', ''));
+                    const mandatoryToRemove = document.getElementById('mandatory_' + this.dataset.field.replace('Field', ''));
+                   
+                    fieldToRemove.remove();
+                    toggleToRemove.parentElement.remove();
+                    mandatoryToRemove.parentElement.remove();
+                   
+                    showNotification('Field Removed', `${fieldName} has been removed from the form`, 'info');
+                });
+               
+                // Add event listener for file upload label update if it's a file field
+                if (fieldTypeValue === 'file') {
+                    const fileInput = document.getElementById(fieldId);
+                    fileInput.addEventListener('change', function() {
+                        const label = this.nextElementSibling;
+                        const fileName = this.files[0]?.name || 'Choose file';
+                        label.innerHTML = `<i class="bi bi-file-earmark-text"></i> ${fileName}`;
+                    });
+                }
+               
+                // Close modal and reset form
+                addFieldModal.classList.remove('show');
+                document.getElementById('addFieldForm').reset();
+                selectOptionsContainer.style.display = 'none';
+               
+                showNotification('Field Added', `${fieldName} has been added to the form`, 'success');
+            });
+           
+            // Form submission with validation
+            document.getElementById('customerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+               
+                // Check if all mandatory fields are filled
+                let isValid = true;
+                let missingFields = [];
+               
+                // Check all mandatory fields
+                Object.keys(mandatoryToggles).forEach(toggleId => {
+                    const toggle = document.getElementById(toggleId);
+                    const field = document.getElementById(mandatoryToggles[toggleId]);
+                   
+                    if (toggle && toggle.checked && field && field.style.display !== 'none') {
+                        const input = field.querySelector('input, select, textarea');
+                        if (input && !input.value.trim()) {
+                            isValid = false;
+                            missingFields.push(field.querySelector('label').textContent.replace(' *', ''));
+                        }
+                    }
+                });
+               
+                // Check dynamically added mandatory fields
+                document.querySelectorAll('.dynamic-mandatory input:checked').forEach(toggle => {
+                    const fieldId = toggle.parentElement.dataset.field;
+                    const field = document.getElementById(fieldId);
+                   
+                    if (field && field.style.display !== 'none') {
+                        const input = field.querySelector('input, select, textarea');
+                        if (input && !input.value.trim()) {
+                            isValid = false;
+                            missingFields.push(field.querySelector('label').textContent.replace(' *', ''));
+                        }
+                    }
+                });
+               
+                if (!isValid) {
+                    showNotification('Validation Error', `Please fill in the following mandatory fields: ${missingFields.join(', ')}`, 'error');
+                    return;
+                }
+               
+                showNotification('Form Submitted', 'Customer information has been saved successfully', 'success');
+            });
+           
+            // Notification function
+            function showNotification(title, message, type) {
+                const notification = document.getElementById('notification');
+                const notificationTitle = document.getElementById('notificationTitle');
+                const notificationMessage = document.getElementById('notificationMessage');
+                const icon = notification.querySelector('i');
+               
+                notificationTitle.textContent = title;
+                notificationMessage.textContent = message;
+               
+                // Update icon based on type
+                icon.className = type === 'success'
+                    ? 'bi bi-check-circle-fill'
+                    : type === 'error'
+                    ? 'bi bi-exclamation-circle-fill'
+                    : 'bi bi-info-circle-fill';
+               
+                notification.className = `notification ${type} show`;
+               
+                // Hide notification after 3 seconds
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+           
+            // File upload labels update
+            document.querySelectorAll('input[type="file"]').forEach(input => {
+                input.addEventListener('change', function() {
+                    const label = this.nextElementSibling;
+                    const fileName = this.files[0]?.name || 'Choose file';
+                    label.innerHTML = `<i class="bi bi-file-earmark-text"></i> ${fileName}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

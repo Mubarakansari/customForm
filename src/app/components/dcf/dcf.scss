@@ -1,0 +1,434 @@
+// Copy the entire CSS from the original HTML file here
+// The CSS is the same as in the original HTML, just paste it here
+
+:root {
+  --primary-color: #4361ee;
+  --secondary-color: #3f37c9;
+  --light-color: #f8f9fa;
+  --dark-color: #212529;
+  --sidebar-width: 280px;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f7fb;
+  color: #333;
+}
+
+.container-fluid {
+  padding: 0;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: var(--sidebar-width);
+  background-color: white;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  overflow-y: auto;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.sidebar-header h4 {
+  color: var(--primary-color);
+  font-weight: 600;
+  margin: 0;
+}
+
+.sidebar-header p {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin: 5px 0 0;
+}
+
+.field-group {
+  margin-bottom: 20px;
+}
+
+.field-group-title {
+  font-weight: 600;
+  color: var(--dark-color);
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+}
+
+.field-group-title i {
+  margin-right: 8px;
+  color: var(--primary-color);
+}
+
+.form-check {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.form-check-input {
+  margin-right: 8px;
+}
+
+.form-check-input:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.form-check-label {
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  flex-grow: 1;
+}
+
+.form-check-label:hover {
+  color: var(--primary-color);
+}
+
+.mandatory-indicator {
+  color: #dc3545;
+  margin-left: 5px;
+  font-size: 0.8rem;
+}
+
+.main-content {
+  margin-left: var(--sidebar-width);
+  padding: 30px;
+  transition: margin-left 0.3s ease;
+}
+
+.form-container {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  padding: 30px;
+}
+
+.form-header {
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.form-header h2 {
+  color: var(--dark-color);
+  font-weight: 600;
+  margin: 0;
+}
+
+.form-header p {
+  color: #6c757d;
+  margin: 5px 0 0;
+}
+
+.form-section {
+  margin-bottom: 30px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.form-section.hidden {
+  opacity: 0;
+  transform: translateY(10px);
+  height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.section-title {
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+}
+
+.section-title i {
+  margin-right: 10px;
+}
+
+.form-control, .form-select {
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  padding: 10px 15px;
+  transition: all 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+}
+
+.form-label {
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #495057;
+}
+
+.mandatory-label::after {
+  content: " *";
+  color: #dc3545;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  padding: 10px 25px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(67, 97, 238, 0.3);
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  padding: 10px 25px;
+  font-weight: 500;
+}
+
+.btn-success {
+  background-color: #28a745;
+  border-color: #28a745;
+  padding: 10px 25px;
+  font-weight: 500;
+}
+
+.toggle-sidebar {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.toggle-sidebar:hover {
+  background-color: var(--secondary-color);
+  transform: scale(1.1);
+}
+
+.sidebar.collapsed {
+  transform: translateX(-100%);
+}
+
+.main-content.expanded {
+  margin-left: 0;
+}
+
+.file-upload {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  width: 100%;
+}
+
+.file-upload input[type=file] {
+  position: absolute;
+  left: -9999px;
+}
+
+.file-upload label {
+  display: block;
+  padding: 10px 15px;
+  background-color: #f8f9fa;
+  border: 1px dashed #ced4da;
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.file-upload label:hover {
+  background-color: #e9ecef;
+  border-color: var(--primary-color);
+}
+
+.file-upload label i {
+  margin-right: 8px;
+  color: var(--primary-color);
+}
+
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  transform: translateX(400px);
+  transition: transform 0.3s ease;
+  z-index: 2000;
+}
+
+.notification.show {
+  transform: translateX(0);
+}
+
+.notification i {
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.notification.success i {
+  color: #28a745;
+}
+
+.notification.info i {
+  color: #17a2b8;
+}
+
+.notification.error i {
+  color: #dc3545;
+}
+
+.dynamic-field {
+  position: relative;
+  padding-right: 30px;
+}
+
+.remove-field {
+  position: absolute;
+  right: 5px;
+  top: 35px;
+  color: #dc3545;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1050;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  overflow: auto;
+}
+
+.modal.show {
+  display: block;
+}
+
+.modal-dialog {
+  margin: 50px auto;
+  max-width: 500px;
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-weight: 600;
+  color: var(--dark-color);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #6c757d;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-footer {
+  padding: 15px 20px;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.customization-tabs {
+  margin-bottom: 20px;
+}
+
+.nav-tabs {
+  border-bottom: 1px solid #e9ecef;
+}
+
+.nav-tabs .nav-link {
+  color: var(--dark-color);
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 8px 15px;
+  margin-right: 5px;
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+  background: none;
+}
+
+.tab-content {
+  padding-top: 15px;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    transform: translateX(-100%);
+  }
+ 
+  .sidebar.active {
+    transform: translateX(0);
+  }
+ 
+  .main-content {
+    margin-left: 0;
+  }
+ 
+  .toggle-sidebar {
+    display: flex;
+  }
+}

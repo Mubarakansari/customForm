@@ -1,0 +1,37 @@
+<div class="dashboard">
+  <header>
+    <h1>Lifecycle Management Dashboard</h1>
+    <p>Comprehensive overview of all business lifecycle systems</p>
+  </header>
+ 
+  <div class="lifecycle-grid">
+    <div *ngFor="let item of lifecycleItems" 
+         class="lifecycle-item {{item.colorClass}}" 
+         (click)="handleAction(item)">
+      <div class="lifecycle-header">
+        <div class="lifecycle-icon">
+          <i class="fas {{item.icon}}"></i>
+        </div>
+        <div class="lifecycle-title-group">
+          <div class="lifecycle-title">{{item.title}}</div>
+          <div class="lifecycle-subtitle">{{item.subtitle}}</div>
+        </div>
+      </div>
+      <div class="lifecycle-footer">
+        <button class="action-button" [ngClass]="item.isSubscribed ? 'access' : 'subscribe'">
+          {{item.isSubscribed ? 'Access' : 'Subscribe'}}
+        </button>
+      </div>
+    </div>
+  </div>
+ 
+  <footer>
+    <p>Lifecycle Management Dashboard © 2023 | All systems integrated and monitored</p>
+  </footer>
+</div>
+
+<!-- Notification Toast -->
+<div id="notification" class="notification" [class.show]="showNotification" [style.border-left-color]="notificationColor">
+  <i class="fas fa-info-circle" [style.color]="notificationColor"></i>
+  <div class="notification-content">{{notificationMessage}}</div>
+</div>

@@ -1,0 +1,982 @@
+<div class="container-fluid">
+  <!-- Toggle Button for Mobile -->
+  <button class="toggle-sidebar d-md-none" (click)="toggleSidebar()">
+    <i class="bi bi-list"></i>
+  </button>
+
+  <!-- Sidebar -->
+  <div class="sidebar" [class.collapsed]="sidebarCollapsed" id="sidebar">
+    <div class="sidebar-header">
+      <h4>Field Configuration</h4>
+      <p>Customize your form fields</p>
+    </div>
+
+    <div class="customization-tabs">
+      <ul class="nav nav-tabs" id="configTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="visibility-tab" data-bs-toggle="tab" data-bs-target="#visibility"
+            type="button" role="tab">Visibility</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="mandatory-tab" data-bs-toggle="tab" data-bs-target="#mandatory" type="button"
+            role="tab">Mandatory</button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="configTabContent">
+        <!-- Visibility Tab -->
+        <div class="tab-pane fade show active" id="visibility" role="tabpanel">
+          <div class="field-group">
+            <div class="field-group-title">
+              <i class="bi bi-person-fill"></i> Customer Information
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleCustomerGroup" checked
+                (change)="onFieldToggle('customerGroupField', $event.target.checked, 'Customer Group')">
+              <label class="form-check-label" for="toggleCustomerGroup">Customer Group</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleCustomerTitle" checked
+                (change)="onFieldToggle('customerTitleField', $event.target.checked, 'Customer Title')">
+              <label class="form-check-label" for="toggleCustomerTitle">Customer Title</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleCustomerName" checked
+                (change)="onFieldToggle('customerNameField', $event.target.checked, 'Customer Name')">
+              <label class="form-check-label" for="toggleCustomerName">Customer Name</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleCompanyName" checked
+                (change)="onFieldToggle('companyNameField', $event.target.checked, 'Company Name')">
+              <label class="form-check-label" for="toggleCompanyName">Company Name</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleChooseStaff" checked
+                (change)="onFieldToggle('chooseStaffField', $event.target.checked, 'Choose Staff')">
+              <label class="form-check-label" for="toggleChooseStaff">Choose Staff</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleSource" checked
+                (change)="onFieldToggle('sourceField', $event.target.checked, 'Source')">
+              <label class="form-check-label" for="toggleSource">Source</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleOfferType" checked
+                (change)="onFieldToggle('offerTypeField', $event.target.checked, 'Offer Type')">
+              <label class="form-check-label" for="toggleOfferType">Offer Type</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group-title">
+              <i class="bi bi-telephone-fill"></i> Contact Information
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleContactNumber" checked
+                (change)="onFieldToggle('contactNumberField', $event.target.checked, 'Contact Number')">
+              <label class="form-check-label" for="toggleContactNumber">Contact Number</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleEmail" checked
+                (change)="onFieldToggle('emailField', $event.target.checked, 'E-mail Address')">
+              <label class="form-check-label" for="toggleEmail">E-mail Address</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleWebsite" checked
+                (change)="onFieldToggle('websiteField', $event.target.checked, 'Website')">
+              <label class="form-check-label" for="toggleWebsite">Website</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group-title">
+              <i class="bi bi-building"></i> Business Information
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleIndustryType" checked
+                (change)="onFieldToggle('industryTypeField', $event.target.checked, 'Industry Type')">
+              <label class="form-check-label" for="toggleIndustryType">Industry Type</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleCustomerReference" checked
+                (change)="onFieldToggle('customerReferenceField', $event.target.checked, 'Customer Reference')">
+              <label class="form-check-label" for="toggleCustomerReference">Customer Reference</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleBranchAccess" checked
+                (change)="onFieldToggle('branchAccessField', $event.target.checked, 'Branch Access')">
+              <label class="form-check-label" for="toggleBranchAccess">Branch Access</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="togglePaymentTerms" checked
+                (change)="onFieldToggle('paymentTermsField', $event.target.checked, 'Payment Terms')">
+              <label class="form-check-label" for="togglePaymentTerms">Payment Terms</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group-title">
+              <i class="bi bi-geo-alt-fill"></i> Location Information
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleCountry" checked
+                (change)="onFieldToggle('countryField', $event.target.checked, 'Country')">
+              <label class="form-check-label" for="toggleCountry">Country</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleState" checked
+                (change)="onFieldToggle('stateField', $event.target.checked, 'State')">
+              <label class="form-check-label" for="toggleState">State</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleCity" checked
+                (change)="onFieldToggle('cityField', $event.target.checked, 'City')">
+              <label class="form-check-label" for="toggleCity">City</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleZipCode" checked
+                (change)="onFieldToggle('zipCodeField', $event.target.checked, 'Zip Code')">
+              <label class="form-check-label" for="toggleZipCode">Zip Code</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleAddress" checked
+                (change)="onFieldToggle('addressField', $event.target.checked, 'Address')">
+              <label class="form-check-label" for="toggleAddress">Address</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group-title">
+              <i class="bi bi-file-earmark-text-fill"></i> Legal & Tax Information
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleTaxNumber" checked
+                (change)="onFieldToggle('taxNumberField', $event.target.checked, 'Tax Number')">
+              <label class="form-check-label" for="toggleTaxNumber">Tax Number</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="togglePANNumber" checked
+                (change)="onFieldToggle('panNumberField', $event.target.checked, 'PAN Number')">
+              <label class="form-check-label" for="togglePANNumber">PAN Number</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleRegistrationNo" checked
+                (change)="onFieldToggle('registrationNoField', $event.target.checked, 'Registration No.')">
+              <label class="form-check-label" for="toggleRegistrationNo">Registration No.</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleStateCode" checked
+                (change)="onFieldToggle('stateCodeField', $event.target.checked, 'State Code')">
+              <label class="form-check-label" for="toggleStateCode">State Code</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group-title">
+              <i class="bi bi-card-text"></i> Additional Information
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleDescription" checked
+                (change)="onFieldToggle('descriptionField', $event.target.checked, 'Description')">
+              <label class="form-check-label" for="toggleDescription">Description</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleCustomerGroup2" checked
+                (change)="onFieldToggle('customerGroup2Field', $event.target.checked, 'Customer Group (Additional)')">
+              <label class="form-check-label" for="toggleCustomerGroup2">Customer Group (Additional)</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleCustomerDoc" checked
+                (change)="onFieldToggle('customerDocField', $event.target.checked, 'Customer Identification Document')">
+              <label class="form-check-label" for="toggleCustomerDoc">Customer Identification Document</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="toggleCustomerCheck" checked
+                (change)="onFieldToggle('customerCheckField', $event.target.checked, 'Customer Cancelled Check')">
+              <label class="form-check-label" for="toggleCustomerCheck">Customer Cancelled Check</label>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button class="btn btn-warning w-100 mt-2" (click)="showAllFields()">
+              <i class="bi bi-eye-fill me-2"></i>Show All Fields
+            </button>
+            <button class="btn btn-secondary w-100 mt-2" (click)="hideAllFields()">
+              <i class="bi bi-eye-slash-fill me-2"></i>Hide All Fields
+            </button>
+          </div>
+        </div>
+
+        <!-- Mandatory Tab -->
+        <div class="tab-pane fade" id="mandatory" role="tabpanel">
+          <div class="field-group">
+            <div class="field-group-title">
+              <i class="bi bi-person-fill"></i> Customer Information
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryCustomerGroup"
+                (change)="onMandatoryToggle('customerGroupField', $event.target.checked, 'Customer Group')">
+              <label class="form-check-label" for="mandatoryCustomerGroup">Customer Group</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryCustomerTitle"
+                (change)="onMandatoryToggle('customerTitleField', $event.target.checked, 'Customer Title')">
+              <label class="form-check-label" for="mandatoryCustomerTitle">Customer Title</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryCustomerName" checked
+                (change)="onMandatoryToggle('customerNameField', $event.target.checked, 'Customer Name')">
+              <label class="form-check-label" for="mandatoryCustomerName">Customer Name</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryCompanyName"
+                (change)="onMandatoryToggle('companyNameField', $event.target.checked, 'Company Name')">
+              <label class="form-check-label" for="mandatoryCompanyName">Company Name</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryChooseStaff"
+                (change)="onMandatoryToggle('chooseStaffField', $event.target.checked, 'Choose Staff')">
+              <label class="form-check-label" for="mandatoryChooseStaff">Choose Staff</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatorySource"
+                (change)="onMandatoryToggle('sourceField', $event.target.checked, 'Source')">
+              <label class="form-check-label" for="mandatorySource">Source</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryOfferType"
+                (change)="onMandatoryToggle('offerTypeField', $event.target.checked, 'Offer Type')">
+              <label class="form-check-label" for="mandatoryOfferType">Offer Type</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group-title">
+              <i class="bi bi-telephone-fill"></i> Contact Information
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryContactNumber" checked
+                (change)="onMandatoryToggle('contactNumberField', $event.target.checked, 'Contact Number')">
+              <label class="form-check-label" for="mandatoryContactNumber">Contact Number</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryEmail" checked
+                (change)="onMandatoryToggle('emailField', $event.target.checked, 'E-mail Address')">
+              <label class="form-check-label" for="mandatoryEmail">E-mail Address</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryWebsite"
+                (change)="onMandatoryToggle('websiteField', $event.target.checked, 'Website')">
+              <label class="form-check-label" for="mandatoryWebsite">Website</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group-title">
+              <i class="bi bi-building"></i> Business Information
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryIndustryType"
+                (change)="onMandatoryToggle('industryTypeField', $event.target.checked, 'Industry Type')">
+              <label class="form-check-label" for="mandatoryIndustryType">Industry Type</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryCustomerReference"
+                (change)="onMandatoryToggle('customerReferenceField', $event.target.checked, 'Customer Reference')">
+              <label class="form-check-label" for="mandatoryCustomerReference">Customer Reference</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryBranchAccess"
+                (change)="onMandatoryToggle('branchAccessField', $event.target.checked, 'Branch Access')">
+              <label class="form-check-label" for="mandatoryBranchAccess">Branch Access</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryPaymentTerms"
+                (change)="onMandatoryToggle('paymentTermsField', $event.target.checked, 'Payment Terms')">
+              <label class="form-check-label" for="mandatoryPaymentTerms">Payment Terms</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group-title">
+              <i class="bi bi-geo-alt-fill"></i> Location Information
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryCountry"
+                (change)="onMandatoryToggle('countryField', $event.target.checked, 'Country')">
+              <label class="form-check-label" for="mandatoryCountry">Country</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryState"
+                (change)="onMandatoryToggle('stateField', $event.target.checked, 'State')">
+              <label class="form-check-label" for="mandatoryState">State</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryCity"
+                (change)="onMandatoryToggle('cityField', $event.target.checked, 'City')">
+              <label class="form-check-label" for="mandatoryCity">City</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryZipCode"
+                (change)="onMandatoryToggle('zipCodeField', $event.target.checked, 'Zip Code')">
+              <label class="form-check-label" for="mandatoryZipCode">Zip Code</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryAddress"
+                (change)="onMandatoryToggle('addressField', $event.target.checked, 'Address')">
+              <label class="form-check-label" for="mandatoryAddress">Address</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group-title">
+              <i class="bi bi-file-earmark-text-fill"></i> Legal & Tax Information
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryTaxNumber"
+                (change)="onMandatoryToggle('taxNumberField', $event.target.checked, 'Tax Number')">
+              <label class="form-check-label" for="mandatoryTaxNumber">Tax Number</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryPANNumber"
+                (change)="onMandatoryToggle('panNumberField', $event.target.checked, 'PAN Number')">
+              <label class="form-check-label" for="mandatoryPANNumber">PAN Number</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryRegistrationNo"
+                (change)="onMandatoryToggle('registrationNoField', $event.target.checked, 'Registration No.')">
+              <label class="form-check-label" for="mandatoryRegistrationNo">Registration No.</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryStateCode"
+                (change)="onMandatoryToggle('stateCodeField', $event.target.checked, 'State Code')">
+              <label class="form-check-label" for="mandatoryStateCode">State Code</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group-title">
+              <i class="bi bi-card-text"></i> Additional Information
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryDescription"
+                (change)="onMandatoryToggle('descriptionField', $event.target.checked, 'Description')">
+              <label class="form-check-label" for="mandatoryDescription">Description</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryCustomerGroup2"
+                (change)="onMandatoryToggle('customerGroup2Field', $event.target.checked, 'Customer Group (Additional)')">
+              <label class="form-check-label" for="mandatoryCustomerGroup2">Customer Group (Additional)</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryCustomerDoc"
+                (change)="onMandatoryToggle('customerDocField', $event.target.checked, 'Customer Identification Document')">
+              <label class="form-check-label" for="mandatoryCustomerDoc">Customer Identification Document</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="mandatoryCustomerCheck"
+                (change)="onMandatoryToggle('customerCheckField', $event.target.checked, 'Customer Cancelled Check')">
+              <label class="form-check-label" for="mandatoryCustomerCheck">Customer Cancelled Check</label>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button class="btn btn-success w-100" (click)="setAllMandatory()">
+              <i class="bi bi-check-square-fill me-2"></i>Set All Mandatory
+            </button>
+            <button class="btn btn-secondary w-100 mt-2" (click)="clearAllMandatory()">
+              <i class="bi bi-square me-2"></i>Clear All Mandatory
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <button class="btn btn-success w-100" (click)="openAddFieldModal()">
+        <i class="bi bi-plus-circle-fill me-2"></i>Add New Field
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content" [class.expanded]="sidebarCollapsed" id="mainContent">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Customer Information Form</h2>
+        <p>Fill in the customer details below. Fields can be customized from the sidebar.</p>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" #customerForm="ngForm">
+        <!-- Customer Information Section -->
+        <div class="form-section" id="customerInfoSection">
+          <div class="section-title">
+            <i class="bi bi-person-fill"></i> Customer Information
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="customerGroupField">
+              <label for="customerGroup" class="form-label">Customer Group</label>
+              <select class="form-select" id="customerGroup">
+                <option selected>Select a group</option>
+                <option value="1">Individual</option>
+                <option value="2">Business</option>
+                <option value="3">Enterprise</option>
+                <option value="4">VIP</option>
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3" id="customerTitleField">
+              <label for="customerTitle" class="form-label">Customer Title</label>
+              <select class="form-select" id="customerTitle">
+                <option selected>Select a title</option>
+                <option value="mr">Mr.</option>
+                <option value="mrs">Mrs.</option>
+                <option value="ms">Ms.</option>
+                <option value="dr">Dr.</option>
+                <option value="prof">Prof.</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="customerNameField">
+              <label for="customerName" class="form-label">Customer Name</label>
+              <input type="text" class="form-control" id="customerName" placeholder="Enter customer name">
+            </div>
+
+            <div class="col-md-6 mb-3" id="companyNameField">
+              <label for="companyName" class="form-label">Company Name</label>
+              <input type="text" class="form-control" id="companyName" placeholder="Enter company name">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="chooseStaffField">
+              <label for="chooseStaff" class="form-label">Choose Staff</label>
+              <select class="form-select" id="chooseStaff">
+                <option selected>Select staff member</option>
+                <option value="1">John Smith</option>
+                <option value="2">Sarah Johnson</option>
+                <option value="3">Michael Brown</option>
+                <option value="4">Emily Davis</option>
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3" id="sourceField">
+              <label for="source" class="form-label">Source</label>
+              <select class="form-select" id="source">
+                <option selected>Select source</option>
+                <option value="website">Website</option>
+                <option value="referral">Referral</option>
+                <option value="social">Social Media</option>
+                <option value="email">Email Campaign</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="offerTypeField">
+              <label for="offerType" class="form-label">Offer Type</label>
+              <select class="form-select" id="offerType">
+                <option selected>Select offer type</option>
+                <option value="standard">Standard</option>
+                <option value="premium">Premium</option>
+                <option value="custom">Custom</option>
+                <option value="trial">Trial</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Fields for Customer Information Section -->
+          <div class="row">
+            <div class="col-md-6 mb-3 dynamic-field" *ngFor="let field of getCustomerInfoFields()"
+              [id]="field.id + 'Field'">
+              <label [for]="field.id" [class.mandatory-label]="field.isMandatory"
+                class="form-label">{{field.name}}</label>
+
+              <input
+                *ngIf="field.type === 'text' || field.type === 'number' || field.type === 'email' || field.type === 'tel' || field.type === 'url' || field.type === 'date'"
+                [type]="field.type" class="form-control" [id]="field.id"
+                [placeholder]="'Enter ' + field.name.toLowerCase()">
+
+              <textarea *ngIf="field.type === 'textarea'" class="form-control" [id]="field.id" rows="3"
+                [placeholder]="'Enter ' + field.name.toLowerCase()"></textarea>
+
+              <select *ngIf="field.type === 'select'" class="form-select" [id]="field.id">
+                <option selected [value]="''">Select {{field.name.toLowerCase()}}</option>
+                <option *ngFor="let option of field.options" [value]="option">{{option}}</option>
+              </select>
+
+              <div *ngIf="field.type === 'file'" class="file-upload">
+                <input type="file" [id]="field.id" accept=".pdf,.jpg,.jpeg,.png"
+                  (change)="onFileSelected($event, field.id)">
+                <label [for]="field.id">
+                  <i class="bi bi-cloud-upload"></i> Choose file
+                </label>
+              </div>
+
+              <i class="bi bi-x-circle remove-field" (click)="removeDynamicField(field.id)"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Information Section -->
+        <div class="form-section" id="contactInfoSection">
+          <div class="section-title">
+            <i class="bi bi-telephone-fill"></i> Contact Information
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="contactNumberField">
+              <label for="contactNumber" class="form-label">Contact Number</label>
+              <input type="tel" class="form-control" id="contactNumber" placeholder="Enter contact number">
+            </div>
+
+            <div class="col-md-6 mb-3" id="emailField">
+              <label for="email" class="form-label">E-mail Address</label>
+              <input type="email" class="form-control" id="email" placeholder="Enter email address">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="websiteField">
+              <label for="website" class="form-label">Website</label>
+              <input type="url" class="form-control" id="website" placeholder="Enter website URL">
+            </div>
+          </div>
+
+          <!-- Dynamic Fields for Contact Information Section -->
+          <div class="row">
+            <div class="col-md-6 mb-3 dynamic-field" *ngFor="let field of getContactInfoFields()"
+              [id]="field.id + 'Field'">
+              <label [for]="field.id" [class.mandatory-label]="field.isMandatory"
+                class="form-label">{{field.name}}</label>
+
+              <input
+                *ngIf="field.type === 'text' || field.type === 'number' || field.type === 'email' || field.type === 'tel' || field.type === 'url' || field.type === 'date'"
+                [type]="field.type" class="form-control" [id]="field.id"
+                [placeholder]="'Enter ' + field.name.toLowerCase()">
+
+              <textarea *ngIf="field.type === 'textarea'" class="form-control" [id]="field.id" rows="3"
+                [placeholder]="'Enter ' + field.name.toLowerCase()"></textarea>
+
+              <select *ngIf="field.type === 'select'" class="form-select" [id]="field.id">
+                <option selected [value]="''">Select {{field.name.toLowerCase()}}</option>
+                <option *ngFor="let option of field.options" [value]="option">{{option}}</option>
+              </select>
+
+              <div *ngIf="field.type === 'file'" class="file-upload">
+                <input type="file" [id]="field.id" accept=".pdf,.jpg,.jpeg,.png"
+                  (change)="onFileSelected($event, field.id)">
+                <label [for]="field.id">
+                  <i class="bi bi-cloud-upload"></i> Choose file
+                </label>
+              </div>
+
+              <i class="bi bi-x-circle remove-field" (click)="removeDynamicField(field.id)"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Information Section -->
+        <div class="form-section" id="businessInfoSection">
+          <div class="section-title">
+            <i class="bi bi-building"></i> Business Information
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="industryTypeField">
+              <label for="industryType" class="form-label">Industry Type</label>
+              <select class="form-select" id="industryType">
+                <option selected>Select industry</option>
+                <option value="technology">Technology</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="finance">Finance</option>
+                <option value="retail">Retail</option>
+                <option value="manufacturing">Manufacturing</option>
+                <option value="education">Education</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3" id="customerReferenceField">
+              <label for="customerReference" class="form-label">Customer Reference</label>
+              <input type="text" class="form-control" id="customerReference" placeholder="Enter reference number">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="branchAccessField">
+              <label for="branchAccess" class="form-label">Branch Access</label>
+              <select class="form-select" id="branchAccess">
+                <option selected>Select branch</option>
+                <option value="headquarters">Headquarters</option>
+                <option value="north">North Branch</option>
+                <option value="south">South Branch</option>
+                <option value="east">East Branch</option>
+                <option value="west">West Branch</option>
+                <option value="all">All Branches</option>
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3" id="paymentTermsField">
+              <label for="paymentTerms" class="form-label">Payment Terms</label>
+              <select class="form-select" id="paymentTerms">
+                <option selected>Select payment terms</option>
+                <option value="net15">Net 15</option>
+                <option value="net30">Net 30</option>
+                <option value="net60">Net 60</option>
+                <option value="net90">Net 90</option>
+                <option value="cod">Cash on Delivery</option>
+                <option value="advance">Advance Payment</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Fields for Business Information Section -->
+          <div class="row">
+            <div class="col-md-6 mb-3 dynamic-field" *ngFor="let field of getBusinessInfoFields()"
+              [id]="field.id + 'Field'">
+              <label [for]="field.id" [class.mandatory-label]="field.isMandatory"
+                class="form-label">{{field.name}}</label>
+
+              <input
+                *ngIf="field.type === 'text' || field.type === 'number' || field.type === 'email' || field.type === 'tel' || field.type === 'url' || field.type === 'date'"
+                [type]="field.type" class="form-control" [id]="field.id"
+                [placeholder]="'Enter ' + field.name.toLowerCase()">
+
+              <textarea *ngIf="field.type === 'textarea'" class="form-control" [id]="field.id" rows="3"
+                [placeholder]="'Enter ' + field.name.toLowerCase()"></textarea>
+
+              <select *ngIf="field.type === 'select'" class="form-select" [id]="field.id">
+                <option selected [value]="''">Select {{field.name.toLowerCase()}}</option>
+                <option *ngFor="let option of field.options" [value]="option">{{option}}</option>
+              </select>
+
+              <div *ngIf="field.type === 'file'" class="file-upload">
+                <input type="file" [id]="field.id" accept=".pdf,.jpg,.jpeg,.png"
+                  (change)="onFileSelected($event, field.id)">
+                <label [for]="field.id">
+                  <i class="bi bi-cloud-upload"></i> Choose file
+                </label>
+              </div>
+
+              <i class="bi bi-x-circle remove-field" (click)="removeDynamicField(field.id)"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location Information Section -->
+        <div class="form-section" id="locationInfoSection">
+          <div class="section-title">
+            <i class="bi bi-geo-alt-fill"></i> Location Information
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="countryField">
+              <label for="country" class="form-label">Country</label>
+              <select class="form-select" id="country">
+                <option selected>Select country</option>
+                <option value="us">United States</option>
+                <option value="uk">United Kingdom</option>
+                <option value="ca">Canada</option>
+                <option value="au">Australia</option>
+                <option value="in">India</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3" id="stateField">
+              <label for="state" class="form-label">State</label>
+              <input type="text" class="form-control" id="state" placeholder="Enter state">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="cityField">
+              <label for="city" class="form-label">City</label>
+              <input type="text" class="form-control" id="city" placeholder="Enter city">
+            </div>
+
+            <div class="col-md-6 mb-3" id="zipCodeField">
+              <label for="zipCode" class="form-label">Zip Code</label>
+              <input type="text" class="form-control" id="zipCode" placeholder="Enter zip code">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-12 mb-3" id="addressField">
+              <label for="address" class="form-label">Address</label>
+              <textarea class="form-control" id="address" rows="3" placeholder="Enter complete address"></textarea>
+            </div>
+          </div>
+
+          <!-- Dynamic Fields for Location Information Section -->
+          <div class="row">
+            <div class="col-md-6 mb-3 dynamic-field" *ngFor="let field of getLocationInfoFields()"
+              [id]="field.id + 'Field'">
+              <label [for]="field.id" [class.mandatory-label]="field.isMandatory"
+                class="form-label">{{field.name}}</label>
+
+              <input
+                *ngIf="field.type === 'text' || field.type === 'number' || field.type === 'email' || field.type === 'tel' || field.type === 'url' || field.type === 'date'"
+                [type]="field.type" class="form-control" [id]="field.id"
+                [placeholder]="'Enter ' + field.name.toLowerCase()">
+
+              <textarea *ngIf="field.type === 'textarea'" class="form-control" [id]="field.id" rows="3"
+                [placeholder]="'Enter ' + field.name.toLowerCase()"></textarea>
+
+              <select *ngIf="field.type === 'select'" class="form-select" [id]="field.id">
+                <option selected [value]="''">Select {{field.name.toLowerCase()}}</option>
+                <option *ngFor="let option of field.options" [value]="option">{{option}}</option>
+              </select>
+
+              <div *ngIf="field.type === 'file'" class="file-upload">
+                <input type="file" [id]="field.id" accept=".pdf,.jpg,.jpeg,.png"
+                  (change)="onFileSelected($event, field.id)">
+                <label [for]="field.id">
+                  <i class="bi bi-cloud-upload"></i> Choose file
+                </label>
+              </div>
+
+              <i class="bi bi-x-circle remove-field" (click)="removeDynamicField(field.id)"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legal & Tax Information Section -->
+        <div class="form-section" id="legalInfoSection">
+          <div class="section-title">
+            <i class="bi bi-file-earmark-text-fill"></i> Legal & Tax Information
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="taxNumberField">
+              <label for="taxNumber" class="form-label">Tax Number</label>
+              <input type="text" class="form-control" id="taxNumber" placeholder="Enter tax number">
+            </div>
+
+            <div class="col-md-6 mb-3" id="panNumberField">
+              <label for="panNumber" class="form-label">PAN Number</label>
+              <input type="text" class="form-control" id="panNumber" placeholder="Enter PAN number">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="registrationNoField">
+              <label for="registrationNo" class="form-label">Registration No.</label>
+              <input type="text" class="form-control" id="registrationNo" placeholder="Enter registration number">
+            </div>
+
+            <div class="col-md-6 mb-3" id="stateCodeField">
+              <label for="stateCode" class="form-label">State Code</label>
+              <input type="text" class="form-control" id="stateCode" placeholder="Enter state code">
+            </div>
+          </div>
+
+          <!-- Dynamic Fields for Legal & Tax Information Section -->
+          <div class="row">
+            <div class="col-md-6 mb-3 dynamic-field" *ngFor="let field of getLegalInfoFields()"
+              [id]="field.id + 'Field'">
+              <label [for]="field.id" [class.mandatory-label]="field.isMandatory"
+                class="form-label">{{field.name}}</label>
+
+              <input
+                *ngIf="field.type === 'text' || field.type === 'number' || field.type === 'email' || field.type === 'tel' || field.type === 'url' || field.type === 'date'"
+                [type]="field.type" class="form-control" [id]="field.id"
+                [placeholder]="'Enter ' + field.name.toLowerCase()">
+
+              <textarea *ngIf="field.type === 'textarea'" class="form-control" [id]="field.id" rows="3"
+                [placeholder]="'Enter ' + field.name.toLowerCase()"></textarea>
+
+              <select *ngIf="field.type === 'select'" class="form-select" [id]="field.id">
+                <option selected [value]="''">Select {{field.name.toLowerCase()}}</option>
+                <option *ngFor="let option of field.options" [value]="option">{{option}}</option>
+              </select>
+
+              <div *ngIf="field.type === 'file'" class="file-upload">
+                <input type="file" [id]="field.id" accept=".pdf,.jpg,.jpeg,.png"
+                  (change)="onFileSelected($event, field.id)">
+                <label [for]="field.id">
+                  <i class="bi bi-cloud-upload"></i> Choose file
+                </label>
+              </div>
+
+              <i class="bi bi-x-circle remove-field" (click)="removeDynamicField(field.id)"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Information Section -->
+        <div class="form-section" id="additionalInfoSection">
+          <div class="section-title">
+            <i class="bi bi-card-text"></i> Additional Information
+          </div>
+
+          <div class="row">
+            <div class="col-md-12 mb-3" id="descriptionField">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" rows="4"
+                placeholder="Enter any additional information or notes"></textarea>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="customerGroup2Field">
+              <label for="customerGroup2" class="form-label">Customer Group (Additional)</label>
+              <select class="form-select" id="customerGroup2">
+                <option selected>Select additional group</option>
+                <option value="1">Priority</option>
+                <option value="2">Regular</option>
+                <option value="3">Seasonal</option>
+                <option value="4">One-time</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3" id="customerDocField">
+              <label for="customerDoc" class="form-label">Customer Identification Document</label>
+              <div class="file-upload">
+                <input type="file" id="customerDoc" accept=".pdf,.jpg,.jpeg,.png"
+                  (change)="onFileSelected($event, 'customerDoc')">
+                <label for="customerDoc">
+                  <i class="bi bi-cloud-upload"></i> Choose file
+                </label>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3" id="customerCheckField">
+              <label for="customerCheck" class="form-label">Customer Cancelled Check</label>
+              <div class="file-upload">
+                <input type="file" id="customerCheck" accept=".pdf,.jpg,.jpeg,.png"
+                  (change)="onFileSelected($event, 'customerCheck')">
+                <label for="customerCheck">
+                  <i class="bi bi-cloud-upload"></i> Choose file
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Fields for Additional Information Section -->
+          <div class="row">
+            <div class="col-md-6 mb-3 dynamic-field" *ngFor="let field of getAdditionalInfoFields()"
+              [id]="field.id + 'Field'">
+              <label [for]="field.id" [class.mandatory-label]="field.isMandatory"
+                class="form-label">{{field.name}}</label>
+
+              <input
+                *ngIf="field.type === 'text' || field.type === 'number' || field.type === 'email' || field.type === 'tel' || field.type === 'url' || field.type === 'date'"
+                [type]="field.type" class="form-control" [id]="field.id"
+                [placeholder]="'Enter ' + field.name.toLowerCase()">
+
+              <textarea *ngIf="field.type === 'textarea'" class="form-control" [id]="field.id" rows="3"
+                [placeholder]="'Enter ' + field.name.toLowerCase()"></textarea>
+
+              <select *ngIf="field.type === 'select'" class="form-select" [id]="field.id">
+                <option selected [value]="''">Select {{field.name.toLowerCase()}}</option>
+                <option *ngFor="let option of field.options" [value]="option">{{option}}</option>
+              </select>
+
+              <div *ngIf="field.type === 'file'" class="file-upload">
+                <input type="file" [id]="field.id" accept=".pdf,.jpg,.jpeg,.png"
+                  (change)="onFileSelected($event, field.id)">
+                <label [for]="field.id">
+                  <i class="bi bi-cloud-upload"></i> Choose file
+                </label>
+              </div>
+
+              <i class="bi bi-x-circle remove-field" (click)="removeDynamicField(field.id)"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+          <button type="button" class="btn btn-secondary me-2">Cancel</button>
+          <button type="submit" class="btn btn-success">Save Customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Add Field Modal -->
+<div class="modal" [class.show]="showAddFieldModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add New Field</h5>
+        <button type="button" class="modal-close" (click)="closeAddFieldModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="fieldName" class="form-label">Field Name</label>
+            <input type="text" class="form-control" id="fieldName" placeholder="Enter field name" required
+              [(ngModel)]="newField.name" name="fieldName">
+          </div>
+          <div class="mb-3">
+            <label for="fieldType" class="form-label">Field Type</label>
+            <select class="form-select" id="fieldType" required [(ngModel)]="newField.type" name="fieldType"
+              (change)="onFieldTypeChange()">
+              <option value="" selected disabled>Select field type</option>
+              <option value="text">Text</option>
+              <option value="number">Number</option>
+              <option value="email">Email</option>
+              <option value="tel">Phone</option>
+              <option value="url">URL</option>
+              <option value="date">Date</option>
+              <option value="select">Dropdown</option>
+              <option value="textarea">Textarea</option>
+              <option value="file">File Upload</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="fieldSection" class="form-label">Section</label>
+            <select class="form-select" id="fieldSection" required [(ngModel)]="newField.section" name="fieldSection">
+              <option value="" selected disabled>Select section</option>
+              <option value="customerInfoSection">Customer Information</option>
+              <option value="contactInfoSection">Contact Information</option>
+              <option value="businessInfoSection">Business Information</option>
+              <option value="locationInfoSection">Location Information</option>
+              <option value="legalInfoSection">Legal & Tax Information</option>
+              <option value="additionalInfoSection">Additional Information</option>
+            </select>
+          </div>
+          <div class="mb-3" [style.display]="newField.type === 'select' ? 'block' : 'none'">
+            <label for="selectOptions" class="form-label">Dropdown Options (comma separated)</label>
+            <input type="text" class="form-control" id="selectOptions" placeholder="Option 1, Option 2, Option 3"
+              [(ngModel)]="newField.options" name="selectOptions">
+          </div>
+          <div class="mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="fieldMandatory" [(ngModel)]="newField.mandatory"
+                name="fieldMandatory">
+              <label class="form-check-label" for="fieldMandatory">
+                Make this field mandatory
+              </label>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeAddFieldModal()">Cancel</button>
+        <button type="button" class="btn btn-success" (click)="addNewField()">Add Field</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Notification -->
+<div class="notification" [class.show]="showNotification" [class.success]="notificationType === 'success'"
+  [class.info]="notificationType === 'info'" [class.error]="notificationType === 'error'">
+  <i class="bi" [class.bi-check-circle-fill]="notificationType === 'success'"
+    [class.bi-info-circle-fill]="notificationType === 'info'"
+    [class.bi-exclamation-circle-fill]="notificationType === 'error'"></i>
+  <div>
+    <strong>{{notificationTitle}}</strong>
+    <p class="mb-0">{{notificationMessage}}</p>
+  </div>
+</div>
