@@ -1,0 +1,271 @@
+<div class="container-fluid">
+    <!-- Toggle Button for Mobile -->
+    <button class="toggle-sidebar d-md-none" (click)="toggleSidebar()">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" [class.collapsed]="sidebarCollapsed" id="sidebar">
+        <div class="sidebar-header">
+            <h4>Field Configuration</h4>
+            <p>Customize your form fields</p>
+        </div>
+
+        <div class="customization-tabs">
+            <ul class="nav nav-tabs" id="configTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" [class.active]="activeTab === 'visibility'"
+                        (click)="setActiveTab('visibility')" type="button">
+                        Visibility
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" [class.active]="activeTab === 'mandatory'"
+                        (click)="setActiveTab('mandatory')" type="button">
+                        Mandatory
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="configTabContent">
+                <!-- Visibility Tab -->
+                <div class="tab-pane" [class.show]="activeTab === 'visibility'"
+                    [class.active]="activeTab === 'visibility'">
+
+                    @for (formGroup of apiFieldDetails; track formGroup.group?.groupValue) {
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-person-fill"></i>{{formGroup.group.groupName}}
+                        </div>
+
+                        @for (field of formGroup.formFields; track field.id) {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" [id]="'toggle' + field.id"
+                                [checked]="field.visible"
+                                (change)="toggleFieldVisibility(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'toggle' + field.id">{{field.name}}</label>
+                        </div>
+                        }
+                    </div>
+                    }
+                    <!-- Dynamic fields visibility toggles -->
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-person-fill"></i>Custom Field
+                        </div>
+                        @for (field of dynamicFields; track field.id) {
+                        <div class="form-check dynamic-toggle">
+                            <input class="form-check-input" type="checkbox" [id]="'toggle' + field.id"
+                                [checked]="field.visible"
+                                (change)="toggleFieldVisibility(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'toggle' + field.id">{{field.name}}</label>
+                        </div>
+                        }
+                    </div>
+                    <div class="mt-4">
+                        <button class="btn btn-primary w-100" (click)="showAllFields(true)">
+                            <i class="bi bi-eye-fill me-2"></i>Show All Fields
+                        </button>
+                        <button class="btn btn-secondary w-100 mt-2" (click)="hideAllFields(false)">
+                            <i class="bi bi-eye-slash-fill me-2"></i>Hide All Fields
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mandatory Tab -->
+                <div class="tab-pane" [class.show]="activeTab === 'mandatory'"
+                    [class.active]="activeTab === 'mandatory'">
+                    @for (formGroup of apiFieldDetails; track formGroup.group?.groupValue) {
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-person-fill"></i>{{formGroup.group.groupName}}
+                        </div>
+
+                        @for (field of formGroup.formFields; track field.id) {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" [id]="'mandatory' + field.id"
+                                [checked]="field.mandatory"
+                                (change)="toggleFieldMandatory(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'mandatory' + field.id">{{field.name}}</label>
+                        </div>
+                        }
+                    </div>
+                    }
+
+                    <div class="field-group">
+                        <div class="field-group-title">
+                            <i class="bi bi-person-fill"></i>Custom Field
+                        </div>
+                        @for (field of dynamicFields; track field.id) {
+                        <div class="form-check dynamic-mandatory">
+                            <input class="form-check-input" type="checkbox" [id]="'mandatory' + field.id"
+                                [checked]="field.mandatory"
+                                (change)="toggleFieldMandatory(field.id, $event.target.checked)">
+                            <label class="form-check-label" [for]="'mandatory' + field.id">{{field.name}}</label>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="mt-4">
+                        <button class="btn btn-primary w-100" (click)="setAllMandatory()">
+                            <i class="bi bi-check-square-fill me-2"></i>Set All Mandatory
+                        </button>
+                        <button class="btn btn-secondary w-100 mt-2" (click)="clearAllMandatory()">
+                            <i class="bi bi-square me-2"></i>Clear All Mandatory
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button class="btn btn-success w-100" (click)="openAddFieldModal()">
+                <i class="bi bi-plus-circle-fill me-2"></i>Add New Field
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" [class.expanded]="sidebarCollapsed" id="mainContent">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Customer Information Form</h2>
+                <p>Fill in the customer details below. Fields can be customized from the sidebar.</p>
+            </div>
+            @if (showAndHide) {
+            <form (ngSubmit)="onSubmit()">
+                @for (group of apiFieldDetails; track group.group?.groupValue) {
+                <div class="form-section" id="customerInfoSection">
+                    <div class="section-title">
+                        <i class="bi bi-person-fill"></i> {{group.group.groupName}}
+                    </div>
+
+                    <div class="row">
+                        @for (field of group.formFields; track field.id) {
+                        <div class="col-md-6 mb-3">
+                            @switch (field.type) {
+                            @case (fextType.TEXT) {
+                            <!-- Text, Number, Email, Tel, URL, Date -->
+                            <div [class.dynamic-field]="field.id.startsWith('dynamic_')">
+                                <label [for]="field.id" class="form-label" [class.mandatory-label]="field.mandatory">
+                                    {{field.name}}
+                                </label>
+                                <input type="text" class="form-control" [id]="field.id"
+                                    [placeholder]="'Enter ' + field.name.toLowerCase()" [(ngModel)]="formData[field.id]"
+                                    [name]="field.id">
+                                <i *ngIf="field.id.startsWith('dynamic_')" class="bi bi-x-circle remove-field"
+                                    (click)="removeDynamicField(field.id)"></i>
+                            </div>
+                            } @case (fextType.SELECT) {
+                            <!-- Select -->
+                            <div [class.dynamic-field]="field.id.startsWith('dynamic_')">
+                                <label [for]="field.id" class="form-label" [class.mandatory-label]="field.mandatory">
+                                    {{field.name}}
+                                </label>
+                                <select class="form-select" [id]="field.id" [(ngModel)]="formData[field.id]"
+                                    [name]="field.id">
+                                    <option value="">Select {{field.name.toLowerCase()}}</option>
+                                    <option *ngFor="let option of (selectOptions[field.id] || field.options)"
+                                        [value]="option">
+                                        {{option}}
+                                    </option>
+                                </select>
+                                <i *ngIf="field.id.startsWith('dynamic_')" class="bi bi-x-circle remove-field"
+                                    (click)="removeDynamicField(field.id)"></i>
+                            </div>
+                            }
+                            }
+
+                        </div>
+                        }
+                    </div>
+                </div>
+                }
+
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="button" class="btn btn-secondary me-2">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Customer</button>
+                </div>
+            </form>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Add Field Modal -->
+<div class="modal" [class.show]="showAddFieldModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Field</h5>
+                <button type="button" class="modal-close" (click)="closeAddFieldModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label for="fieldName" class="form-label">Field Name</label>
+                        <input type="text" class="form-control" id="fieldName" placeholder="Enter field name"
+                            [(ngModel)]="newField.name" name="fieldName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="fieldType" class="form-label">Field Type</label>
+                        <select class="form-select" id="fieldType" [(ngModel)]="newField.type" name="fieldType"
+                            required>
+                            <option value="" selected disabled>Select field type</option>
+                            <option value="text">Text</option>
+                            <option value="number">Number</option>
+                            <option value="email">Email</option>
+                            <option value="tel">Phone</option>
+                            <option value="url">URL</option>
+                            <option value="date">Date</option>
+                            <option value="select">Dropdown</option>
+                            <option value="textarea">Textarea</option>
+                            <option value="file">File Upload</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="fieldSection" class="form-label">Section</label>
+                        <select class="form-select" id="fieldSection" [(ngModel)]="newField.section" name="fieldSection"
+                            required>
+                            <option value="" selected disabled>Select section</option>
+                            @for (group of groupArray; track group.groupValue) {
+                            <option [value]=group.groupValue>{{group.groupName}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3" *ngIf="shouldShowOptions()">
+                        <label for="selectOptions" class="form-label">Dropdown Options (comma separated)</label>
+                        <input type="text" class="form-control" id="selectOptions"
+                            placeholder="Option 1, Option 2, Option 3" [(ngModel)]="newField.options"
+                            name="selectOptions">
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="fieldMandatory"
+                                [(ngModel)]="newField.mandatory" name="fieldMandatory">
+                            <label class="form-check-label" for="fieldMandatory">
+                                Make this field mandatory
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="closeAddFieldModal()">Cancel</button>
+                <button type="button" class="btn btn-primary" (click)="addNewField()">Add Field</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Notification -->
+<div class="notification" [class.show]="notification.show" [class.success]="notification.type === 'success'"
+    [class.info]="notification.type === 'info'" [class.error]="notification.type === 'error'">
+    <i class="bi" [class.bi-check-circle-fill]="notification.type === 'success'"
+        [class.bi-info-circle-fill]="notification.type === 'info'"
+        [class.bi-exclamation-circle-fill]="notification.type === 'error'"></i>
+    <div>
+        <strong>{{notification.title}}</strong>
+        <p class="mb-0">{{notification.message}}</p>
+    </div>
+</div>
